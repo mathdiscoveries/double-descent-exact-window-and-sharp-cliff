@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "peak",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "semicircle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kernel",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "cstar": {
+      "auxiliary": false,
+      "key": "cstar",
+      "note": "(9 pi/128)^(1/3), cut off",
+      "ratio": null,
+      "raw": "0.6044",
+      "tex": "0.6044",
+      "word": null
+    },
+    "lam_a": {
+      "auxiliary": false,
+      "key": "lam_a",
+      "note": "rate at 5/4",
+      "ratio": null,
+      "raw": "0.448",
+      "tex": "0.448",
+      "word": null
+    },
+    "lam_b": {
+      "auxiliary": false,
+      "key": "lam_b",
+      "note": "rate at 3/2",
+      "ratio": null,
+      "raw": "0.041",
+      "tex": "0.041",
+      "word": null
+    },
+    "v_ca": {
+      "auxiliary": false,
+      "key": "v_ca",
+      "note": "V for n=1600, C=0.3, p=2499",
+      "ratio": null,
+      "raw": "0.67",
+      "tex": "0.67",
+      "word": null
+    },
+    "v_cb": {
+      "auxiliary": false,
+      "key": "v_cb",
+      "note": "V for n=1600, C=0.9, p=2473",
+      "ratio": null,
+      "raw": "18.03",
+      "tex": "18.03",
+      "word": null
+    },
+    "v_cc": {
+      "auxiliary": false,
+      "key": "v_cc",
+      "note": "V for n=1600, C=1.2, p=2460",
+      "ratio": null,
+      "raw": "9931",
+      "tex": "9931",
+      "word": null
+    },
+    "vp_che": {
+      "auxiliary": false,
+      "key": "vp_che",
+      "note": "V_+ for the Chebyshev weight",
+      "ratio": null,
+      "raw": "0.668",
+      "tex": "0.668",
+      "word": null
+    },
+    "vp_leg": {
+      "auxiliary": false,
+      "key": "vp_leg",
+      "note": "V_+ for the Legendre weight",
+      "ratio": null,
+      "raw": "0.822",
+      "tex": "0.822",
+      "word": null
+    }
+  }
+}
