@@ -1,0 +1,275 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Double descent: exact window and sharp cliff",
+  "description": "Minimum-norm least squares fits p coefficients to n noisy polynomial values in orthonormal polynomials of a normalized Jacobi weight (exponents >= -1/2). For centered noise of covariance sigma^2 I the integrated mean squared error is B + sigma^2 V. Nodes follow either fixed quantile rule for r/(pi sqrt(1-x^2)), r continuous on [-1,1], positive inside. For p = floor(g n), g > 0 fixed, log(V)/n has a limit, positive iff min r < g < max r; V has a limit below 1 if g > max r. If r is locally Hölder on (-1,1), B has an explicit limit for g >= 1 outside an at most countable set. At equispaced nodes (with endpoints), p = floor(pi n/2 - C n^(1/3)(log n)^(2/3)), C fixed, V tends to infinity for C > (9pi/128)^(1/3) and to a limit below 1 for smaller C. For g < 1 the rate is largely known; one Beckermann-Saff hypothesis is unchecked for the open rule. Lean proves all 26 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "polynomial regression",
+    "double descent",
+    "minimum-norm interpolation",
+    "bias-variance decomposition",
+    "equispaced points",
+    "potential theory",
+    "math.CA",
+    "math.ST",
+    "stat.ML",
+    "MSC 2020: 41A10",
+    "MSC 2020: 31A15",
+    "MSC 2020: 42C05",
+    "MSC 2020: 62J05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25876113",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.4007/annals.2007.165.55",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1070/sm1996v187n08abeh000153",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf02843160",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1070/sm1999v190n06abeh000407",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1302.3647",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2301.01591",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.jat.2023.105875",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/090774707",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-0348-8685-7_1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1605.09601",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/BF01180426",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.crma.2003.11.033",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2308.04906",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2603.17913",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1903.09139",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1011.5448",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/0021-9045(89)90022-1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/0602458",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0507533",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.jat.2006.09.001",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.46795",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.13222",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1103/qy5r-p5b7",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2607.26414",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s10958-013-1437-z",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.amc.2008.12.087",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.apnum.2009.05.012",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/0523054",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s003659910018",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.37657",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.14769",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://people.maths.ox.ac.uk/trefethen/double.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1812.11118",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1073/pnas.1903070116",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1903.08560",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1112/jlms/s2-8.1.73",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9904-1978-14497-8",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0273-0979-1985-15349-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0036141092236863",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://bookstore.ams.org/coll-23",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1503.00955",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00209-015-1485-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2203.14950",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1090/bproc/199",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/9601216",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1080/00036819708840602",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

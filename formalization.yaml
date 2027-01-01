@@ -1,0 +1,561 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Double descent: exact window and sharp cliff"
+  description: "Minimum-norm least squares fits p coefficients to n noisy polynomial values in orthonormal polynomials of a normalized Jacobi weight (exponents >= -1/2). For centered noise of covariance sigma^2 I the integrated mean squared error is B + sigma^2 V. Nodes follow either fixed quantile rule for r/(pi sqrt(1-x^2)), r continuous on [-1,1], positive inside. For p = floor(g n), g > 0 fixed, log(V)/n has a limit, positive iff min r < g < max r; V has a limit below 1 if g > max r. If r is locally Hölder on (-1,1), B has an explicit limit for g >= 1 outside an at most countable set. At equispaced nodes (with endpoints), p = floor(pi n/2 - C n^(1/3)(log n)^(2/3)), C fixed, V tends to infinity for C > (9pi/128)^(1/3) and to a limit below 1 for smaller C. For g < 1 the rate is largely known; one Beckermann-Saff hypothesis is unchecked for the open rule. Lean proves all 26 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CA", "math.ST", "stat.ML"]
+  msc2020: ["41A10", "31A15", "42C05", "62J05"]
+
+sources:
+  - title: "Double descent: exact window and sharp cliff"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25876113"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25876113"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The result that this package formalizes, on its archive page. The 26 compared theorems state it and the facts about its definitions, and the library proves them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff."
+  - title: "The limiting bias-variance curve of equispaced polynomial regression"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:equispaced-polynomial-double-descent-peak-shape-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff"
+    relationship: adapts
+    author_endorsement: participated
+    note: "The id names this earlier result of ours, and the location is the page of the present result. Our earlier result treats equispaced nodes under the closed rule. It has the rate of the variance for every fixed ratio, the limit of the variance above pi/2 and the limit of the bias for ratios of at least 1. variance_rate and variance_above_window extend the first two to every design density and both node rules, for Jacobi weights with exponents at least -1/2. bias_limit extends the third in the same way to the design densities with a locally Hölder continuous ratio r, for ratios of at least 1 outside the exceptional set. The Lean modules on the design matrix, the fit, orthonormal polynomials, quadrature on a rectangle, the finite Ingham inequality and the function v are adapted from its Lean package."
+  - title: "Bias-free overparameterization reaches the factor 2^d exactly for frequency shapes that tile"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:interpolation-bias-free-ratio-two-to-d-tiling-disprove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff"
+    relationship: adapts
+    author_endorsement: participated
+    note: "The id names this earlier result of ours, and the location is the page of the present result. Our earlier result has the example of exceptional_example: at Chebyshev nodes with the Chebyshev weight, p = 2n and f = 1, the bias is 2/3 under the closed rule and 0 under the open rule. It also has, for these nodes and this weight, that the limiting bias vanishes for every polynomial exactly below the ratio 2, outside the even integers. The last item of bias_limit extends this to design densities with a locally Hölder continuous ratio r, for ratios above max r outside the exceptional set: the limiting bias vanishes for every polynomial exactly up to the ratio 2 min r. Lean proves both by its own arguments."
+  - title: "Double descent survives optimally tuned ridge regression in equispaced polynomial regression"
+    authors:
+      - "Tyler B. Hughes"
+    id: "mathdisc:tuned-ridge-equispaced-polynomial-double-descent-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/double-descent-exact-window-and-sharp-cliff"
+    relationship: adapts
+    author_endorsement: participated
+    note: "The id names this earlier result of ours, and the location is the page of the present result. Our earlier result has, for equispaced nodes and the Chebyshev weight without a penalty, the limits of the variance and the bias at fixed ratios above pi/2. They are special cases of variance_above_window and bias_limit, which Lean proves by its own arguments."
+  - title: "Bounds for polynomials with a unit discrete norm"
+    authors:
+      - "E. A. Rakhmanov"
+    id: "https://doi.org/10.4007/annals.2007.165.55"
+    type: paper
+    location: "Annals of Mathematics 165 (2007), 55-88; Section 4.2"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The method for p < n: nodes that are quantiles of a measure, an equilibrium problem with this measure as an upper constraint, and its duality (4.14) with an equilibrium problem in an external field. The written proof uses such a problem for p < n in IsExtremal and variance_rate, and rate_duality combines a duality of this kind with the constant potential of the arcsine density. The proofs in Lean are our own. The paper proves the bounds (1.7) to (1.9) for the maximum of polynomials of degree n that are at most 1 at N > n equidistant points. It has no regression and no interpolation with p > n."
+  - title: "Equilibrium measure and the distribution of zeros of the extremal polynomials of a discrete variable"
+    authors:
+      - "E. A. Rakhmanov"
+    id: "https://doi.org/10.1070/sm1996v187n08abeh000153"
+    type: paper
+    location: "Sbornik: Mathematics 187 (1996), 1213-1228"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The origin of the equilibrium problem with an upper constraint, as quoted in Rakhmanov (2007), Section 4.2. This paper was not read. IsExtremal uses such a problem for ratios below 1, and extremal_densities proves existence and uniqueness by its own argument."
+  - title: "Constrained energy problems with applications to orthogonal polynomials of a discrete variable"
+    authors:
+      - "P. D. Dragnev"
+      - "E. B. Saff"
+    id: "https://doi.org/10.1007/bf02843160"
+    type: paper
+    location: "Journal d'Analyse Mathématique 72 (1997), 223-259"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The general constrained energy problem, as quoted in Rakhmanov (2007), Section 4.2. This paper was not read. Its problem is used for ratios below 1 in IsExtremal. Lean proves what is needed by its own argument in extremal_densities."
+  - title: "Families of equilibrium measures in an external field on the real axis"
+    authors:
+      - "V. S. Buyarov"
+      - "E. A. Rakhmanov"
+    id: "https://doi.org/10.1070/sm1999v190n06abeh000407"
+    type: paper
+    location: "Sbornik: Mathematics 190 (1999), 791-802"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The mass derivative formula, as quoted in Martínez-Finkelshtein, Orive and Rakhmanov, Theorem 3. Under the hypotheses on the external field stated there, for t > 0 outside an at most countable set N the derivative of the equilibrium measure with respect to mass t is the equilibrium measure of its support. This paper was not read. The written proof, in its part on explicit rates, writes the extremal density as an integral of such measures. In Lean this is innerDensity and exists_potential_innerDensity, behind explicit_rate, with a direct proof for peaked ratios."
+  - title: "Phase transitions and equilibrium measures in random matrix models"
+    authors:
+      - "A. Martínez-Finkelshtein"
+      - "R. Orive"
+      - "E. A. Rakhmanov"
+    id: "https://arxiv.org/abs/1302.3647"
+    type: paper
+    location: "arXiv:1302.3647v3, Theorem 3"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 3(ii)–(iii) there gives the mass derivative formula of Buyarov and Rakhmanov for t > 0 outside the exceptional set N. A representation of this kind, of the extremal density as an integral of equilibrium measures, is in Section 2 of sources/proof.md, behind explicit_rate, with a direct proof for peaked ratios. Nothing else in the paper is used."
+  - title: "Extremal polynomials on the n-grid"
+    authors:
+      - "Arno B. J. Kuijlaars"
+    id: "https://arxiv.org/abs/2301.01591"
+    type: paper
+    location: "arXiv:2301.01591v2, Theorem 1.1; doi:10.1016/j.jat.2023.105875"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1.1 has the limit of (1/n) log of the largest ratio of the maximum on [-1,1] to the maximum on the n equispaced nodes, for degrees at most alpha n with 0 < alpha < 1. It is half the rate for equispaced nodes in variance_rate, which explicit_rate and equispaced_rate give as an integral. Lean proves the statement for the variance by its own argument and does not state the one for the maximum."
+  - title: "Impossibility of fast stable approximation of analytic functions from equispaced samples"
+    authors:
+      - "Rodrigo B. Platte"
+      - "Lloyd N. Trefethen"
+      - "Arno B. J. Kuijlaars"
+    id: "https://doi.org/10.1137/090774707"
+    type: paper
+    location: "SIAM Review 53 (2011), 308-318"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The paper announces the limit that Kuijlaars proves later. It is half the rate for equispaced nodes in variance_rate for ratios below 1, which Lean proves for the variance by its own argument."
+  - title: "The Sensitivity of Least Squares Polynomial Approximation"
+    authors:
+      - "Bernhard Beckermann"
+      - "Edward B. Saff"
+    id: "https://doi.org/10.1007/978-3-0348-8685-7_1"
+    type: paper
+    location: "Applications and Computation of Orthogonal Polynomials (1999), 1-19"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Beckermann and Saff describe the limit of the n-th root of the condition number of the least-squares matrix for more points than coefficients, for points with a limiting distribution, through an equilibrium problem with this distribution as an upper constraint. For orthonormal polynomials the square of the condition number and the variance differ by factors that are not exponential. So it gives the rate in variance_rate for ratios below 1 and general node densities, and the criterion for subexponential growth decides when this rate vanishes, which gives the lower end of the window. For the open rule one hypothesis of the theorem was not checked here. Lean proves these parts of variance_rate and rate_shape for both rules by its own argument, for the variance. The paper has nothing for p > n, the upper end, the limits of variance and bias or the cliff."
+  - title: "Stable extrapolation of analytic functions"
+    authors:
+      - "Laurent Demanet"
+      - "Alex Townsend"
+    id: "https://arxiv.org/abs/1605.09601"
+    type: paper
+    location: "arXiv:1605.09601v1, Theorem 2.2"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The Lebesgue bounds quoted before Theorem 2.2 give the rate 2 log 2 on the closed equispaced grid at p = n. For the square Chebyshev matrix the upper factor grows with n and we weaken the general lower bound to L ≤ √n κ₂ by Cauchy–Schwarz. Lean proves it by its own argument in variance_rate and equispaced_rate."
+  - title: "Some trigonometrical inequalities with applications to the theory of series"
+    authors:
+      - "A. E. Ingham"
+    id: "https://doi.org/10.1007/BF01180426"
+    type: paper
+    location: "Mathematische Zeitschrift 41 (1936), 367-379"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The inequality for sums of exponentials with separated frequencies, as quoted in Zuazua, Theorem 1.1. This paper was not read. The library uses the method, a weight of half a period of the cosine, in ingham and ingham_cos for the lower bound of the smallest eigenvalue above the window, behind variance_above_window."
+  - title: "Discrete Ingham inequalities and applications"
+    authors:
+      - "Mihaela Negreanu"
+      - "Enrique Zuazua"
+    id: "https://doi.org/10.1016/j.crma.2003.11.033"
+    type: paper
+    location: "C. R. Acad. Sci. Paris, Ser. I 338 (2004), 281-286, Theorem 2.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 2.1 is Ingham's inequality with a sum over a mesh in place of the integral, proved with a sampled window. The library uses the same method in ingham for points on a circle, computes the weighted sum in closed form and has other constants."
+  - title: "Fourier series and sidewise profile control of 1-d waves"
+    authors:
+      - "Enrique Zuazua"
+    id: "https://arxiv.org/abs/2308.04906"
+    type: paper
+    location: "arXiv:2308.04906v1, Theorem 1.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 1.1 there quotes Ingham's inequality for sums of exponentials with separated frequencies. The library proves finite inequalities of this kind by Ingham's method, ingham and ingham_cos, for the lower frame bound at separated angles behind variance_above_window. Nothing else in the paper is used."
+  - title: "Weighted equilibrium in a field of a uniform charge of an interval"
+    authors:
+      - "James Kessinger"
+      - "Andrei Martínez-Finkelshtein"
+    id: "https://arxiv.org/abs/2603.17913"
+    type: paper
+    location: "arXiv:2603.17913v1, Theorem 4.1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 4.1 has the equilibrium measure in the field of a uniform charge on [-1,1]. With tau = 1/(g - 1) this gives the extremal density for equispaced nodes for 1 < g < pi/2, and from it the rate can be computed. explicit_rate, with equispaced_rate, has this rate as an integral. Lean proves it, and the extremal density as an integral of equilibrium densities (isExtremal_innerDensity), by its own argument. The paper has no regression, no variance and no bias."
+  - title: "Harmless interpolation of noisy data in regression"
+    authors:
+      - "Vidya Muthukumar"
+      - "Kailas Vodrahalli"
+      - "Vignesh Subramanian"
+      - "Anant Sahai"
+    id: "https://arxiv.org/abs/1903.09139"
+    type: paper
+    location: "arXiv:1903.09139v2, Section 4"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Section 4 computes by aliasing what the least-norm interpolant does to noise and to a constant signal, for Fourier features at regularly spaced points. exceptional_example makes a computation of this kind for a constant signal at Chebyshev nodes with the Chebyshev weight and p = 2n: the bias is 2/3 under the closed rule and 0 under the open rule. The paper does not state this case, and the proof in Lean is our own. For Legendre features the paper has a plot and no rate."
+  - title: "A construction of linear bounded interpolatory operators on the torus"
+    authors:
+      - "S. Chandrasekaran"
+      - "H. N. Mhaskar"
+    id: "https://arxiv.org/abs/1011.5448"
+    type: paper
+    location: "arXiv:1011.5448v1, Theorem 1.1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1.1 has bounded interpolating operators of a degree near pi divided by the smallest distance of the angles. For equispaced nodes this is the ratio pi/2, as a sufficient condition for boundedness. Lean proves by its own argument, in exists_fit_le behind variance_above_window, that at every fixed ratio above max r the least-norm interpolants are bounded by the data, in the norm of a Jacobi weight with exponents at least -1/2. The paper has no rate inside the window."
+  - title: "On convergent interpolatory polynomials"
+    authors:
+      - "Paul Erdős"
+      - "András Kroó"
+      - "József Szabados"
+    id: "https://doi.org/10.1016/0021-9045(89)90022-1"
+    type: paper
+    location: "Journal of Approximation Theory 58 (1989), 232-241; Zbl 0692.41004"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "The criterion for bounded interpolation, as quoted in Szabados, pages 57 and 58. This paper was not read, only its review on zbMATH. A density condition and a separation condition on the nodes decide whether interpolating polynomials of degree n(1+epsilon) with an error of the best order exist. After a change of the degree, the density condition gives the upper end max r as a criterion for boundedness. Lean proves the counterpart for the variance by its own argument: the rate is 0 from max r on (rate_shape), and at every fixed ratio above max r the variance has a finite limit (variance_above_window). In what was read there is no rate inside the window and no limit of variance or bias."
+  - title: "Discrete Linear Interpolatory Operators"
+    authors:
+      - "J. Szabados"
+    id: "https://arxiv.org/abs/math/0602458"
+    type: paper
+    location: "arXiv:math/0602458, pages 57 and 58"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Survey that states the criterion of Erdős, Kroó and Szabados."
+  - title: "Marcinkiewicz-Zygmund inequalities"
+    authors:
+      - "Joaquim Ortega-Cerdà"
+      - "Jordi Saludes"
+    id: "https://arxiv.org/abs/math/0507533"
+    type: paper
+    location: "arXiv:math/0507533, Theorem 5; doi:10.1016/j.jat.2006.09.001"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 5 has a density condition for sampling polynomials on the circle. It corresponds to the lower end min r of the window as a criterion for boundedness. That the rate is 0 below min r, a part of rate_shape, follows from such a bound. Lean proves it by its own argument and does not state the sampling inequality. The paper has no rate inside the window."
+  - title: "Eigenphase geometry and the query cost of block-encoded matrix functions"
+    authors:
+      - "Xabier Gutiérrez"
+      - "Lier Urquijo"
+      - "Mikel Sanz"
+    id: "https://arxiv.org/abs/2612.46795"
+    type: paper
+    location: "arXiv:2612.46795v1, Proposition 6.12"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Proposition 6.12 finds the ratio pi/2 at equispaced nodes for bounded interpolation of one data vector. Lean proves by its own argument, in exists_fit_le behind variance_above_window, that at every fixed ratio above pi/2 the least-norm interpolants at equispaced nodes are bounded by the data, for every data vector, and in exponential_window_and_cliff that the exponential growth of the variance ends at pi/2. The paper has no formula for the rate between the ratios 1 and pi/2 and no limit of variance or bias."
+  - title: "Numerical Stability of Extended-Domain Spectral Collocation: Floating-Point Regularization and an Equilibrium Law for the Frame Constants"
+    authors:
+      - "Po-Yi Wu"
+    id: "https://arxiv.org/abs/2610.13222"
+    type: paper
+    location: "arXiv:2610.13222, Theorem 2.12"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The square case, with as many modes as nodes: the exponential rates of the Lebesgue constant and of the inverse smallest singular value as differences of a potential, for one family of densities."
+  - title: "An SVD analysis of equispaced polynomial interpolation"
+    authors:
+      - "John P. Boyd"
+      - "Alan M. Sousa"
+    id: "https://doi.org/10.1016/j.apnum.2009.05.012"
+    type: paper
+    location: "Applied Numerical Mathematics 59 (2009), 2534-2547; Zbl 1175.65020"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read only in the review on zbMATH. Exponential decay of the smallest singular value on the uniform grid, for as many coefficients as nodes."
+  - title: "The growth of polynomials bounded at equally spaced points"
+    authors:
+      - "Don Coppersmith"
+      - "Theodore J. Rivlin"
+    id: "https://doi.org/10.1137/0523054"
+    type: paper
+    location: "SIAM Journal on Mathematical Analysis 23 (1992), 970-983"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Not read; known here only as reported by Rakhmanov and by Kuijlaars. Two-sided exponential bounds with constants that are not sharp, for fewer coefficients than points."
+  - title: "On a conjecture of E. A. Rakhmanov"
+    authors:
+      - "Bernhard Beckermann"
+    id: "https://doi.org/10.1007/s003659910018"
+    type: paper
+    location: "Constructive Approximation 16 (2000), 427-448"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read only in the review on zbMATH. Asymptotics of n-th roots of extremal polynomials on discrete sets, for degrees below the number of points."
+  - title: "The double descent and Runge phenomena in overparametrized polynomial interpolation"
+    authors:
+      - "Jason Wein"
+      - "Stephan Wojtowytsch"
+    id: "https://arxiv.org/abs/2609.37657"
+    type: paper
+    location: "arXiv:2609.37657v1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Interpolation with the least coefficient norm at equidistant points, for a fixed data set and degree tending to infinity. No noise and no fixed ratio of coefficients to points."
+  - title: "Erdős's Robust Polynomial Interpolation Problem: the Optimal Exponential Scale"
+    authors:
+      - "Jia-Qi Yang"
+    id: "https://arxiv.org/abs/2609.14769"
+    type: paper
+    location: "arXiv:2609.14769"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Its exponential scale is in the bound for the norm, not in the number of nodes."
+  - title: "Notes of a Numerical Analyst: Double Descent"
+    authors:
+      - "Lloyd N. Trefethen"
+    id: "https://people.maths.ox.ac.uk/trefethen/double.pdf"
+    type: paper
+    location: "https://people.maths.ox.ac.uk/trefethen/double.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A numerical example with 51 equispaced points: least-squares and least-norm polynomial fits with a peak where the fit becomes interpolation. No theorem."
+  - title: "Reconciling modern machine learning practice and the bias-variance trade-off"
+    authors:
+      - "Mikhail Belkin"
+      - "Daniel Hsu"
+      - "Siyuan Ma"
+      - "Soumik Mandal"
+    id: "https://arxiv.org/abs/1812.11118"
+    type: paper
+    location: "Preprint arXiv:1812.11118v2 under the title above. Journal title, Reconciling modern machine-learning practice and the classical bias–variance trade-off, PNAS 116 (2019), 15849-15854, doi:10.1073/pnas.1903070116"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The name and the general picture of double descent. Only the abstract and the introduction were read."
+  - title: "Surprises in high-dimensional ridgeless least squares interpolation"
+    authors:
+      - "Trevor Hastie"
+      - "Andrea Montanari"
+      - "Saharon Rosset"
+      - "Ryan J. Tibshirani"
+    id: "https://arxiv.org/abs/1903.08560"
+    type: paper
+    location: "Annals of Statistics 50 (2022), 949-986; arXiv:1903.08560v5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "For features with i.i.d. entries of mean 0 and variance 1 that have a finite moment of order above 4, the variance of the prediction has a finite limit at every fixed ratio of coefficients to points other than 1. The features here are polynomials at fixed nodes."
+  - title: "Hilbert's inequality"
+    authors:
+      - "Hugh L. Montgomery"
+      - "Robert C. Vaughan"
+    id: "https://doi.org/10.1112/jlms/s2-8.1.73"
+    type: paper
+    location: "Journal of the London Mathematical Society (2) 8 (1974), 73-82"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Hilbert's inequality for separated points, as quoted in Yangjit, Equation 1.2. This work was not read. The written proof uses it in Section 6.4, Lemma 15, to bound the matrix 1/(x_l - x_i) at separated nodes and with it the norm of an interpolant, behind sharp_cliff. Lean has exists_central_norm in its place, a bound for the interpolant of one node at a time."
+  - title: "The analytic principle of the large sieve"
+    authors:
+      - "Hugh L. Montgomery"
+    id: "https://doi.org/10.1090/S0002-9904-1978-14497-8"
+    type: paper
+    location: "Bulletin of the American Mathematical Society 84 (1978), 547-567"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Selberg's minorant and majorant of an interval, as quoted in Carneiro, Chandee and Milinovich, Lemma 2. This work was not read. The written proof uses the minorant in Section 4, Lemma 4, behind variance_above_window, and the majorant in Section 6.3, behind sharp_cliff. Lean has its own bounds in their place: ingham and ingham_cos by Ingham's method, and exists_upper_frame with the Fejér kernel."
+  - title: "Some extremal functions in Fourier analysis"
+    authors:
+      - "Jeffrey D. Vaaler"
+    id: "https://doi.org/10.1090/S0273-0979-1985-15349-2"
+    type: paper
+    location: "Bulletin of the American Mathematical Society 12 (1985), 183-216"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Selberg's minorant and majorant of an interval, as quoted in Carneiro, Chandee and Milinovich, Lemma 2. This work was not read. The written proof uses the minorant in Section 4, Lemma 4, behind variance_above_window, and the majorant in Section 6.3, behind sharp_cliff. Lean has its own bounds in their place: ingham and ingham_cos by Ingham's method, and exists_upper_frame with the Fejér kernel."
+  - title: "Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials"
+    authors:
+      - "Paul Nevai"
+      - "Tamás Erdélyi"
+      - "Alphonse P. Magnus"
+    id: "https://doi.org/10.1137/S0036141092236863"
+    type: paper
+    location: "SIAM Journal on Mathematical Analysis 25 (1994), 602-614; Theorem 1 in the preprint, https://perso.uclouvain.be/alphonse.magnus/ErdMagNev94.pdf"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Theorem 1 bounds √(1-x²) w(x) p_n(x)² on [-1,1] by 2e(2 + √(α²+β²))/π for every n ≥ 0, where w(x) = (1-x)^α (1+x)^β with α, β ≥ -1/2 and p_n are its orthonormal polynomials. It was read in the authors' preprint of 1992, at the address in the location. The written proof uses it as (J1) in Section 4 for the kernel estimates behind variance_above_window, and in Section 5.3 for the frequency tails behind bias_limit. Lean takes another route: it compares the Jacobi weights with the arcsine weight, whose kernel is explicit (form_ck and abs_eval_ck_le)."
+  - title: "Orthogonal polynomials"
+    authors:
+      - "Gábor Szegő"
+    id: "https://bookstore.ams.org/coll-23"
+    type: paper
+    location: "American Mathematical Society Colloquium Publications 23, 4th edition (1975)"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Darboux's asymptotic formula inside (-1,1), as quoted in Alfaro, Marcellán and Rezola, Equation 22, and a bound on [-1,1] that grows like a power of the degree at most, as quoted in Alfaro, Marcellán and Rezola, Equation 20. This book was not read. The written proof uses the growth in the norm comparison (3.1), behind variance_rate, and the formula as (J2) in Section 4, behind variance_above_window. Lean takes other routes: Markov's inequality for (3.1), in sq_sup_le and exists_sq_sup_le, and for (J2) a comparison of the Jacobi weights with the arcsine weight, whose kernel is explicit (form_ck and tendsto_ck)."
+  - title: "A note on the zeros of zeta and L-functions"
+    authors:
+      - "Emanuel Carneiro"
+      - "Vorrapan Chandee"
+      - "Micah B. Milinovich"
+    id: "https://arxiv.org/abs/1503.00955"
+    type: paper
+    location: "arXiv:1503.00955v1, Lemma 2; Mathematische Zeitschrift 281 (2015), 315-332, doi:10.1007/s00209-015-1485-9"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Lemma 2 states Selberg's minorant and majorant of an interval [-t, t], with integrals that differ from 2t by 1/Δ and Fourier transforms that vanish for |ξ| ≥ Δ, and refers to Montgomery (1978) and Vaaler (1985) for proofs. The written proof uses these functions in Lemma 4, behind variance_above_window, and in Section 6.3, behind sharp_cliff. Lean has its own bounds in their place, ingham, ingham_cos and exists_upper_frame. Nothing else in the paper is used."
+  - title: "On the Montgomery–Vaughan weighted generalization of Hilbert's inequality"
+    authors:
+      - "Wijit Yangjit"
+    id: "https://arxiv.org/abs/2203.14950"
+    type: paper
+    location: "arXiv:2203.14950v1, Equation 1.2; Proceedings of the American Mathematical Society, Series B 10 (2023), 439-454, doi:10.1090/bproc/199"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Equation 1.2 states the inequality of Montgomery and Vaughan for real numbers at distances at least δ, with the constant π/δ. The written proof uses it in Section 6.4, Lemma 15, behind sharp_cliff. Lean has exists_central_norm in its place, a bound for the interpolant of one node at a time. Nothing else in the paper is used."
+  - title: "Estimates for Jacobi-Sobolev type orthogonal polynomials"
+    authors:
+      - "M. Alfaro"
+      - "F. Marcellán"
+      - "M. L. Rezola"
+    id: "https://arxiv.org/abs/math/9601216"
+    type: paper
+    location: "arXiv:math/9601216v1, Equations 20 and 22; Applicable Analysis 67 (1997), 157-174, doi:10.1080/00036819708840602"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Equation 20 states, from Theorem 7.32.2 of Szegő's book, a bound for the orthonormal Jacobi polynomials on [-1,1] that grows like a power of the degree at most. Equation 22 states Darboux's formula from Theorem 8.21.8 of the book. The written proof uses these facts in (3.1), behind variance_rate, and in (J2), behind variance_above_window. Lean has other estimates in their place. Nothing else in the paper is used."
+  - title: "Generalized aliasing explains double descent and informs model design"
+    authors:
+      - "Mark K. Transtrum"
+      - "Gus L. W. Hart"
+      - "Tyler J. Jarvis"
+      - "Jared P. Whitehead"
+    id: "https://doi.org/10.1103/qy5r-p5b7"
+    type: paper
+    location: "Physical Review Research 7 (2025), 043268"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract only. Splits the prediction error into three parts, one of them due to aliasing. The abstract has no rate in the number of points."
+  - title: "Origins and mitigation of double descent in reduced order modeling"
+    authors:
+      - "Andrei A. Klishin"
+      - "Jose Nathan Kutz"
+      - "Krithika Manohar"
+    id: "https://arxiv.org/abs/2607.26414"
+    type: paper
+    location: "arXiv:2607.26414"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract only. Criteria for double descent in the reconstruction of a state from few sensors, and ways to avoid it."
+  - title: "Comparison of the discrete and uniform norms of polynomials on an interval and a circular arc"
+    authors:
+      - "S. I. Kalmykov"
+    id: "https://doi.org/10.1007/s10958-013-1437-z"
+    type: paper
+    location: "Journal of Mathematical Sciences 193 (2013), 100-105"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Not read; known by its title from a citation list. The setting is the side p < n."
+  - title: "Divergence (Runge Phenomenon) for least-squares polynomial approximation on an equispaced grid and Mock-Chebyshev subset interpolation"
+    authors:
+      - "John P. Boyd"
+      - "Fei Xu"
+    id: "https://doi.org/10.1016/j.amc.2008.12.087"
+    type: paper
+    location: "Applied Mathematics and Computation 210 (2009), 158-168"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Not read; known by its title from a citation list. Least squares on an equispaced grid, the side p < n."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ExponentialWindowDoubleDescentPolynomialRegression"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ExponentialWindowDoubleDescentPolynomialRegression/Verify.lean"
+  sanity_file: "ExponentialWindowDoubleDescentPolynomialRegression/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 26
+  exact_claims: 27
+  total_claims: 27
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "The limiting bias-variance curve of equispaced polynomial regression"
+    id: "mathdisc:equispaced-polynomial-double-descent-peak-shape-prove"
+    relationship: adapts
+    note: "Lean 4 package by the same author, Apache 2.0, with the library LimitingBiasVarianceCurveEquispacedPolynomial. It treats equispaced nodes under the closed rule. The modules Design, Fit, Orthonormal, Contour, Quadrature, QuadratureSides, InghamSet, Weights and InvInterpProps of the present library, and parts of Defs, PolyBounds, Stability and Sanity, are adapted from it. The present package imports only Mathlib and its own modules."
+
+status:
+  scope: "All 26 compared theorems, without an unproved hypothesis from the literature. The placeholders in Challenge.lean are separate from the proved library."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean 4.35.0 with Mathlib v4.35.0. Verify.lean prints the axioms of the declarations listed in it, among them the 26 compared theorems."
+      prompting_notes: "The AI system wrote the definitions, the statements, the proofs and the tests from the written statement and proof. Some modules are adapted from the Lean package of our earlier result on equispaced nodes."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems did the mathematical discovery, the written proof and the formalization. The Lean kernel checks every proof of the library. Challenge.lean contains the statements with placeholders for the proofs. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The compared theorems state the written result without a change of strength. The orthonormal polynomials may have leading coefficients of any signs, which changes neither the variance nor the fit (orthonormal_polynomials). The noise level sigma may be any real number. In sharp_cliff the condition p_n >= n is needed only for all large n. The potential is treated for functions h with |h| at most a multiple of the arcsine density, without h >= 0. Several steps are proved by another route than in the written proof; sources/lean-proof.md lists them."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ExponentialWindow"
+  theorems:
+    - name: "exponential_window_and_cliff"
+      informal: "A polynomial with p coefficients is fitted to n noisy values. For p > n the fit is the interpolant with the smallest coefficient norm. The basis is orthonormal for a Jacobi weight with both exponents at least -1/2, and the error is measured in the same weight. 1. At distinct nodes, for data that are the values of a real polynomial f plus noise with mean 0 and covariance σ² I, the mean squared error is B(n,p;f) + σ² V(n,p). So the noise error is σ² V(n,p). The items below are about V(n,p), the noise error for σ² = 1. 2. Let ρ = r η be a design density, that is η(x) = 1/(π √(1-x²)), r is continuous on [-1, 1] and positive on (-1, 1), and ρ has integral 1. Take its exact quantiles as nodes, at the levels i/(n-1) or at the levels (i+1/2)/n, 0 ≤ i < n, by one rule for all n ≥ 2. Then for every fixed γ > 0, (1/n) log V(n, ⌊γ n⌋) → Λ(γ). Here Λ(γ) ≥ 0, and Λ(γ) > 0 exactly if min r < γ < max r. 3. At the equispaced nodes -1 + 2i/(n-1) the same limit is positive exactly for 0 < γ < π/2, among all γ > 0. 4. The cliff at equispaced nodes. Let p_n ≥ n for all large n, p_n/n → π/2 and (π n/2 - p_n)/W_n → T with a real T, where W_n = n^{1/3} (log n)^{2/3}, and let C_* = (9π/128)^{1/3}. If T < C_*, then V(n, p_n) has a limit less than 1. If T > C_*, then V(n, p_n) → ∞. 5. If C > C_* and n ≤ p_n ≤ π n/2 - C W_n for all large n, then V(n, p_n) → ∞. 6. If C < C_*, there is a b < 1 such that V(n, p_n) ≤ b for all large n, whenever p_n ≥ π n/2 - C W_n for all large n. 7. If C < C_*, then along p_n = ⌊π n/2 - C W_n⌋ the variance V(n, p_n) has a limit less than 1, so it stays bounded."
+    - name: "extremal_densities"
+      informal: "Let ρ = r η be a design density. For every γ > 0 there is an extremal density, any two agree almost everywhere on (-1, 1), and h_γ = density r γ is one. If 0 < γ < γ', then h_γ ≤ h_{γ'} almost everywhere. If 0 < γ ≤ γ₋ or γ ≥ γ₊, then h_γ = γ η almost everywhere. Here η(x) = 1/(π √(1-x²)), γ₋ is the minimum of r on [-1, 1] and γ₊ its maximum."
+    - name: "variance_rate"
+      informal: "Let ρ = r η be a design density with nodes x under one of the two rules, and let φ be orthonormal for a Jacobi weight with exponents at least -1/2. For every fixed γ > 0, (1/n) log V(n, ⌊γ n⌋) → Λ(γ). The rate depends neither on the weight nor on the rule. V(n,p) > 0 for n ≥ 2 and p ≥ 1, so the logarithm is of a positive number for all large n. For small n the number ⌊γ n⌋ can be 0, which does not matter for the limit. Here Λ(γ) = 2 (max U^{h_γ} - min U^{h_γ}) over [-1, 1], with the extremal density h_γ and its logarithmic potential U^{h_γ}."
+    - name: "rate_shape"
+      informal: "Let ρ = r η be a design density. The rate Λ is continuous on (0, ∞). For γ > 0 it is nonnegative, and it is positive exactly if γ₋ < γ < γ₊. It is strictly increasing on [γ₋, 1] ∩ (0, 1] and strictly decreasing on [1, γ₊]. Its maximum over (0, ∞) is Λ(1) = 2 (max U^ρ - min U^ρ), with the maximum and the minimum over [-1, 1]. It is 0 for every γ > 0 if and only if r = 1 on [-1, 1], that is ρ = η."
+    - name: "rate_duality"
+      informal: "Let ρ = r η be a design density and c₀ > γ₊. Then ρ* = (c₀ η - ρ)/(c₀ - 1) is a design density, with the ratio dualRatio c₀ r. For 0 < γ < c₀ put γ* = (c₀ - γ)/(c₀ - 1). Then Λ_ρ(γ) = (c₀ - 1) Λ_{ρ*}(γ*), and γ > 1 exactly if γ* < 1."
+    - name: "explicit_rate"
+      informal: "Let ρ = r η be a design density with r even, nonincreasing on [0, 1] and not constant. Then γ₊ = r(0) and γ₋ = r(1). For 1 < γ < γ₊ there is exactly one a ∈ (0, 1) with G(a) = γ, and for γ₋ < γ < 1 exactly one b ∈ (0, 1) with H(b) = γ. If a(s) and b(s) denote these solutions for the value s, then (i) Λ(γ) = 2 ∫_γ^{γ₊} artanh(a(s)) ds for 1 < γ < γ₊, (ii) Λ(γ) = 2 ∫_{γ₋}^γ arcosh(1/b(s)) ds for γ₋ < γ < 1, and both integrands are integrable. Here G(a) = (2/π) ∫_0^{π/2} r(a sin s) ds and H(b) = (2/π) ∫_0^{π/2} r(√(b² + (1-b²) sin² s)) ds."
+    - name: "rate_at_upper_end"
+      informal: "Let ρ = r η be a design density with r even, nonincreasing on [0, 1] and not constant, and let (r(0) - r(x))/x^q → κ as x decreases to 0, with q, κ > 0. Then Λ(γ) / [(2q/(q+1)) (κ m_q)^{-1/q} (γ₊ - γ)^{1+1/q}] → 1 as γ increases to γ₊. Here m_q = (2/π) ∫_0^{π/2} sin^q s ds."
+    - name: "semicircle_rate"
+      informal: "For ρ(x) = (2/π) √(1-x²), that is r(x) = 2 (1-x²), the ends of the window are γ₋ = 0 and γ₊ = 2. For 0 < γ < 2 with γ ≠ 1 the rate is Λ(γ) = 2 (√u - (1-u) artanh √u) with u = min(γ, 2-γ), and Λ(1) = 2."
+    - name: "equispaced_rate"
+      informal: "The constant density 1/2 is a design density with the ratio r(x) = (π/2) √(1-x²), which is even, nonincreasing on [0, 1] and not constant. Its nodes under the closed rule are -1 + 2i/(n-1), for n ≥ 2. The ends of the window are γ₋ = 0 and γ₊ = π/2. For a, b ∈ [0, 1], G(a) = ∫_0^{π/2} (1 - a² sin² s)^{1/2} ds and H(b) = √(1-b²). The largest rate is Λ(1) = 2 log 2."
+    - name: "variance_above_window"
+      informal: "Let ρ = r η be a design density with nodes x under one of the two rules, and let φ be orthonormal for a Jacobi weight w with exponents at least -1/2. For every fixed γ > γ₊ the variance V(n, ⌊γ n⌋) tends to ∫_{-1}^{1} v(γ/r(x)) w(x) dx, which is less than 1. As γ decreases to γ₊, this limit tends to its value at γ₊, which is less than 1 if r is not 1 everywhere on [-1, 1], and equal to 1 if it is. Here v(m) = 1/m at the integers m ≥ 1, and v is linear between them."
+    - name: "bias_limit"
+      informal: "Let ρ = r η be a design density with r locally Hölder continuous on (-1, 1) and with nodes x under one of the two rules, let φ be orthonormal for a Jacobi weight w with exponents at least -1/2, and let 𝓔 be the set of exceptional ratios. Put B_γ(f) = ∫_{-1}^{1} f² (1 - 1/(1 + 2 ⌊h_γ/(2ρ)⌋)) w dx. (i) For every fixed γ ≥ 1 outside 𝓔 and every real polynomial f, B(n, ⌊γ n⌋; f) → B_γ(f). (ii) For every f, B_γ(f) is nondecreasing in γ on [1, ∞) and continuous on [1, ∞) at every γ ≥ 1 outside 𝓔, and B_1(f) = 0. (iii) If γ > γ₊ is not in 𝓔, then B_γ(f) = 0 for every real polynomial f if and only if γ ≤ 2 γ₋."
+    - name: "exceptional_ratios"
+      informal: "For every design density the set 𝓔 is at most countable. It is empty if ρ is real analytic on (-1, 1) and r is even, nonincreasing on [0, 1] and not constant. In particular it is empty for the constant density 1/2. Here 𝓔 is the set of the real γ > 1 for which h_γ/(2ρ) is an integer on a set of positive measure."
+    - name: "exceptional_example"
+      informal: "Let ρ = w = η, that is r = 1 and α = β = -1/2, and let γ = 2 and f = 1. Then 2 is in 𝓔, and B_2(1) = 2/3. For every n ≥ 2, B(n, 2n; 1) is 2/3 at the nodes of the closed rule and 0 at those of the open rule."
+    - name: "variance_near_upper_end"
+      informal: "Let ρ = r η be a design density with r even, nonincreasing on [0, 1] and not constant. For exponents α, β ≥ -1/2 and one of the two rules there is a real C with |log V(n,p) - n Λ(p/n)| ≤ C log n for all n ≥ 2 and all p with n ≤ p ≤ γ₊ n. The same C serves all orthonormal polynomials of the weight."
+    - name: "sharp_cliff"
+      informal: "Let ρ = r η be a design density with r even, nonincreasing on [0, 1] and not constant, and let (r(0) - r(x))/x^q → κ as x decreases to 0, with q, κ > 0. Let x be the nodes under one of the two rules and φ orthonormal for a Jacobi weight w with exponents at least -1/2. Put V₊ = ∫_{-1}^{1} v(γ₊/r(x)) w(x) dx. Then V₊ < 1. Let p_n ≥ n for all large n and p_n/n → γ₊, and put T_n = (γ₊ n - p_n)/W_n. (i) If T_n → T < C_* or T_n → -∞, then V(n, p_n) → V₊. (ii) If T_n → T ≥ C_*, then (log V(n, p_n))/log n → (T/C_*)^{1+1/q} - 1. (iii) If T_n → ∞, then (log V(n, p_n))/log n → ∞. Here W_n = n^{1/(q+1)} (log n)^{q/(q+1)}, C_* = ((q+1)/(2q))^{q/(q+1)} (κ m_q)^{1/(q+1)} and m_q = (2/π) ∫_0^{π/2} sin^q s ds."
+    - name: "equispaced_cliff"
+      informal: "For r(x) = (π/2) √(1-x²) the hypotheses of sharp_cliff hold with q = 2 and κ = π/4, so W_n = n^{1/3} (log n)^{2/3} and C_* = (9π/128)^{1/3}, which lies between 0.6044 and 0.6045. Let φ be orthonormal for a Jacobi weight w with exponents at least -1/2, let C be real and p_n = ⌊π n/2 - C W_n⌋. If C < C_*, then V(n, p_n) → V₊. If C > C_*, then V(n, p_n) → ∞. If C ≥ C_*, then (log V(n, p_n))/log n → (C/C_*)^{3/2} - 1."
+    - name: "ratio_bounds"
+      informal: "For a design density ρ = r η the numbers γ₋ and γ₊ are the least and the greatest value of r on [-1, 1], and 0 ≤ γ₋ ≤ 1 ≤ γ₊. If r is not 1 everywhere on [-1, 1], that is ρ ≠ η, then γ₋ < 1 < γ₊."
+    - name: "nodes_spec"
+      informal: "For a design density, either rule and n ≥ 2 there is exactly one family of nodes, and x_0 < x_1 < ... < x_{n-1}."
+    - name: "jacobi_spec"
+      informal: "For α, β ≥ -1/2 the weight w is a positive constant times (1-x)^α (1+x)^β, it is integrable on (-1, 1), and its integral is 1. On (-1, 1) it is the Chebyshev weight η for α = β = -1/2 and the Legendre weight 1/2 for α = β = 0."
+    - name: "orthonormal_polynomials"
+      informal: "For a Jacobi weight with exponents at least -1/2 there is exactly one sequence of orthonormal polynomials with positive leading coefficients. Any other sequence with IsOrthonormal differs from it in signs only, and it gives the same variance and the same fit at all nodes, and so the same squared error and the same bias."
+    - name: "pinv_spec"
+      informal: "Let φ be orthonormal for a Jacobi weight with exponents at least -1/2, and let x_0, ..., x_{n-1} be distinct. The matrix pinv A of the design matrix A satisfies the four Penrose identities, and it is the only matrix that does. So it is the Moore-Penrose pseudoinverse of A."
+    - name: "fit_spec"
+      informal: "Let φ be orthonormal for a Jacobi weight w with exponents at least -1/2, let x_0, ..., x_{n-1} be distinct and let y be real data. For a polynomial ∑_{k<p} c_k φ_k the squared norm in L²(w) is ∑ c_k². The fit has degree less than p. If p ≤ n, it is the only polynomial of degree less than p with the least sum of squared residuals. If p ≥ n, it takes the value y_i at each node x_i, and it is the only such polynomial of degree less than p with the least L²(w) norm, that is with the smallest coefficient norm."
+    - name: "risk_decomposition"
+      informal: "Let φ be orthonormal for a Jacobi weight with exponents at least -1/2, let x_0, ..., x_{n-1} be distinct, let f be a real polynomial, and let the noise ε have mean 0 and covariance σ² I. The mean of the fit at every real t is the value at t of the fit to the data f(x_i). The squared error is integrable, and its mean is B(n,p;f) + σ² V(n,p)."
+    - name: "potential_spec"
+      informal: "If h is integrable on (-1, 1) and |h| ≤ C η almost everywhere there for some real C, then for every x ∈ [-1, 1] the function log|x-t| h(t) is integrable on (-1, 1), and U^h is continuous on [-1, 1]."
+    - name: "invInterp_spec"
+      informal: "The function v is continuous on [1, ∞), it is 1/k at every integer k ≥ 1, and it is linear on [k, k+1]."
+    - name: "integrals_converge"
+      informal: "For a design density and a Jacobi weight with exponents at least -1/2, the integrands of varLimit for γ ≥ γ₊ and of biasLimit for h = h_γ with γ ≥ 1 are integrable on (-1, 1)."

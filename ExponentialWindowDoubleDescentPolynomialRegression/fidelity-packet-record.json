@@ -1,0 +1,654 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "d3e1826bf51b2a824cf82216daa9f6ff41e574c1b2a1e57751ea76f16ee179a4",
+    "lake-manifest.json": "02bdf1bd8937470fe9ed612dfb706b6de3a3868928b4a75eb45134eab9c88895",
+    "lakefile.toml": "d472a0207643cc5d2e6984a320cedcc3e7aee54b73dcc40929034db5fde38aee",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "771050241e864f1585af429308fd61c4ce180f7fb61c6d30e71013f266c9a8b1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ExponentialWindow.HasPowerPeak",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.IsDesign.mk",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsDesign.rec",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsExtremal.mk",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsExtremal.rec",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsNodes",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsNoise.mk",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsNoise.rec",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.IsOrthonormal",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.arcsine",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.arcsine",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.biasLimit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.biasLimit",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.bias_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.cliffConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.cliffScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.cliffScale",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.density",
+        "details": [
+          "Classical.epsilon"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.dualRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equiConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equiRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equiRatio",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.equiScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equiScale",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.equispaced",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equispaced_cliff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equispaced_cliff",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.equispaced_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.equispaced_rate",
+        "details": [
+          "Real.log",
+          "Real.sqrt",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.exceptional",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.exceptional_example",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.explicit_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.explicit_rate",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.exponential_window_and_cliff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.exponential_window_and_cliff",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.fit_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.fit_spec",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.innerMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.innerMean",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.integrals_converge",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.invInterp",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.invInterp_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.jacobi",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.jacobi",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.jacobi_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.jacobi_spec",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.level",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.orthonormal_polynomials",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.outerMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.outerMean",
+        "details": [
+          "Real.sqrt",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.pinv",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Matrix"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.pinv_spec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.potential",
+        "details": [
+          "Real.log",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.potential_spec",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.rate",
+        "details": [
+          "InfSet.sInf",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.rate_at_upper_end",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.rate_duality",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.rate_shape",
+        "details": [
+          "InfSet.sInf",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.ratioMax",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.ratioMin",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.risk_decomposition",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.risk_decomposition",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.semicircle_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.semicircle_rate",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.sharp_cliff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.sharp_cliff",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.sinMoment",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.sinMoment",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.squaredError",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.varLimit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.varLimit",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.variance_above_window",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.variance_near_upper_end",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.variance_near_upper_end",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ExponentialWindow.variance_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ExponentialWindow.variance_rate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "ExponentialWindow.bias_limit": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (_ : ExponentialWindow.IsLocallyHolder r) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (closed : Bool) (x : (n : ℕ) → Fin n → ℝ) (_ : ∀ (n : ℕ), 2 ≤ n → ExponentialWindow.IsNodes r closed n (x n)), True",
+      "ExponentialWindow.equispaced_cliff": "True",
+      "ExponentialWindow.equispaced_rate": "True",
+      "ExponentialWindow.exceptional_example": "True",
+      "ExponentialWindow.exceptional_ratios": "True",
+      "ExponentialWindow.explicit_rate": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (_ : ExponentialWindow.IsPeaked r), True",
+      "ExponentialWindow.exponential_window_and_cliff": "∃ (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ), True",
+      "ExponentialWindow.extremal_densities": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r), True",
+      "ExponentialWindow.fit_spec": "∃ (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (n : ℕ) (p : ℕ) (x : Fin n → ℝ) (_ : Function.Injective x) (y : Fin n → ℝ), True",
+      "ExponentialWindow.integrals_converge": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β), True",
+      "ExponentialWindow.invInterp_spec": "True",
+      "ExponentialWindow.jacobi_spec": "True",
+      "ExponentialWindow.nodes_spec": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (closed : Bool) (n : ℕ) (_ : 2 ≤ n), True",
+      "ExponentialWindow.orthonormal_polynomials": "∃ (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β), True",
+      "ExponentialWindow.pinv_spec": "∃ (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (n : ℕ) (p : ℕ) (x : Fin n → ℝ) (_ : Function.Injective x), True",
+      "ExponentialWindow.potential_spec": "∃ (h : ℝ → ℝ) (_ : IntervalIntegrable h MeasureTheory.volume (-1) 1) (c : ℝ) (_ : ∀ᵐ (x : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioo (-1) 1), |h x| ≤ c * ExponentialWindow.arcsine x), True",
+      "ExponentialWindow.rate_at_upper_end": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (_ : ExponentialWindow.IsPeaked r) (q : ℝ) (κ : ℝ) (_ : 0 < q) (_ : 0 < κ) (_ : ExponentialWindow.HasPowerPeak r q κ), True",
+      "ExponentialWindow.rate_duality": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (c₀ : ℝ) (_ : ExponentialWindow.ratioMax r < c₀), True",
+      "ExponentialWindow.rate_shape": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r), True",
+      "ExponentialWindow.ratio_bounds": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r), True",
+      "ExponentialWindow.risk_decomposition": "∃ (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (n : ℕ) (p : ℕ) (x : Fin n → ℝ) (_ : Function.Injective x) (f : Polynomial ℝ) (Ω : Type u) (mΩ : MeasurableSpace Ω) (P : MeasureTheory.Measure Ω) (_ : MeasureTheory.IsProbabilityMeasure P) (σ : ℝ) (ε : Fin n → Ω → ℝ) (_ : ExponentialWindow.IsNoise P σ ε), True",
+      "ExponentialWindow.semicircle_rate": "True",
+      "ExponentialWindow.sharp_cliff": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (_ : ExponentialWindow.IsPeaked r) (q : ℝ) (κ : ℝ) (_ : 0 < q) (_ : 0 < κ) (_ : ExponentialWindow.HasPowerPeak r q κ) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (closed : Bool) (x : (n : ℕ) → Fin n → ℝ) (_ : ∀ (n : ℕ), 2 ≤ n → ExponentialWindow.IsNodes r closed n (x n)), True",
+      "ExponentialWindow.variance_above_window": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (closed : Bool) (x : (n : ℕ) → Fin n → ℝ) (_ : ∀ (n : ℕ), 2 ≤ n → ExponentialWindow.IsNodes r closed n (x n)), True",
+      "ExponentialWindow.variance_near_upper_end": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (_ : ExponentialWindow.IsPeaked r) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (closed : Bool), True",
+      "ExponentialWindow.variance_rate": "∃ (r : ℝ → ℝ) (_ : ExponentialWindow.IsDesign r) (α : ℝ) (β : ℝ) (_ : -1 / 2 ≤ α) (_ : -1 / 2 ≤ β) (φ : ℕ → Polynomial ℝ) (_ : ExponentialWindow.IsOrthonormal (ExponentialWindow.jacobi α β) φ) (closed : Bool) (x : (n : ℕ) → Fin n → ℝ) (_ : ∀ (n : ℕ), 2 ≤ n → ExponentialWindow.IsNodes r closed n (x n)), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ExponentialWindow.bias_limit": "7985f41447841edee8b4543030532210a4a2d8978aac78e2803a0d3f318ab754",
+      "ExponentialWindow.equispaced_cliff": "029a7664f8ecbd96555b6f394df604427f6e3bfd7cbba73ad63658597c0830e6",
+      "ExponentialWindow.equispaced_rate": "e964399170db619f416537be8ef696becf91e89b26ffb492288b80552024f609",
+      "ExponentialWindow.exceptional_example": "9a3fd4f107a4613dbee9969b23f62b31e06c4fe13315cf68892339531775b8c6",
+      "ExponentialWindow.exceptional_ratios": "a318314534cd8501854574dfc4ec72058bfce5544fd0a7fb5d897ed4ac909565",
+      "ExponentialWindow.explicit_rate": "6b9ecfe3da2acca1a4671a8fb86b5c52c9df944b6fd70ed47bbba04b1b58312b",
+      "ExponentialWindow.exponential_window_and_cliff": "395f0d77666f04256bf3a71e1187227f49706bf9e4c5aa6f66673c3186fcb7d2",
+      "ExponentialWindow.extremal_densities": "bc817213689fbe99f55164b98a35fa89463ac4921c848dd11ca81d52d84b10fc",
+      "ExponentialWindow.fit_spec": "1b12ab3bec77d65f372e9be35f524ba1e368d27a5557f74bb2bb5faa686d047a",
+      "ExponentialWindow.integrals_converge": "53f1147fbaa641893d9820dbbfcaeccf06a15c980b620671b2a134b301c43d06",
+      "ExponentialWindow.invInterp_spec": "7d955ffd267170a3a51ff350bae03f97bfb4bfbab94e624488a44760e0cb29f4",
+      "ExponentialWindow.jacobi_spec": "14565b584cb138a287a92aa63137e8cfd2dd7ed8185aefe21a221ddc6bac32f4",
+      "ExponentialWindow.nodes_spec": "9090f011ae7bb090de9aa9501f977fd98db5d0ee974935d97089c5ee752ea3fa",
+      "ExponentialWindow.orthonormal_polynomials": "51a654983b80615dda8b60b0bad05de4716fc80c6df2ac2640abd128823bac1a",
+      "ExponentialWindow.pinv_spec": "8bef929ef9e7c1fec1ca410f4dcfca3283570cde3c6cf8a45cf3b41836fbd79a",
+      "ExponentialWindow.potential_spec": "ff1a355c32613a743aa99645134b1a932d730d7a220f456f8d75b295ec9b7dfb",
+      "ExponentialWindow.rate_at_upper_end": "3e43b3f5c7752f444074bc65cdbd097cf652bdd4e175fa5f49c34bae3e54e3bb",
+      "ExponentialWindow.rate_duality": "d2617fe2a5b75b572998d27c9854ac2f9e9e590044d2ce204f83d7826a2e41d2",
+      "ExponentialWindow.rate_shape": "efecb32488871d871eb2302b17cf711400992d43ffc35d6d78e226cdba67c68d",
+      "ExponentialWindow.ratio_bounds": "efe3879ecf91433d36be23c2e1f36d21f135eded47effb26a902490b29f95dec",
+      "ExponentialWindow.risk_decomposition": "e632cc98107b1cd322534f4e7ec9f0237b0505a7cb608a1ebc44a711aa1ee1a3",
+      "ExponentialWindow.semicircle_rate": "265901a4a8831d3122fb4de98581a961b67dab90469393e3909436e1bbdc5dc8",
+      "ExponentialWindow.sharp_cliff": "79502238278d60b9a526dbdf1abf1887648f300fd0deacf10c7cd83d30d4dc33",
+      "ExponentialWindow.variance_above_window": "d34c756b77f54e517dac16b002e3908f080a749ee2470164e978f22389b1586f",
+      "ExponentialWindow.variance_near_upper_end": "1a52fbff6a5b9867c9f7cec04d01aa4eaa199bcd85c4cd2f50c39cf279b7ffaf",
+      "ExponentialWindow.variance_rate": "57f372ee3f3f9c431facae5b6537f6bbfe2ec1ff4ef86d430a8a71c39ee5f261"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ExponentialWindowDoubleDescentPolynomialRegression"
+}

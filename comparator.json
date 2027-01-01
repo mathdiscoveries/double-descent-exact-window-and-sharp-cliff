@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExponentialWindow.exponential_window_and_cliff",
+    "ExponentialWindow.extremal_densities",
+    "ExponentialWindow.variance_rate",
+    "ExponentialWindow.rate_shape",
+    "ExponentialWindow.rate_duality",
+    "ExponentialWindow.explicit_rate",
+    "ExponentialWindow.rate_at_upper_end",
+    "ExponentialWindow.semicircle_rate",
+    "ExponentialWindow.equispaced_rate",
+    "ExponentialWindow.variance_above_window",
+    "ExponentialWindow.bias_limit",
+    "ExponentialWindow.exceptional_ratios",
+    "ExponentialWindow.exceptional_example",
+    "ExponentialWindow.variance_near_upper_end",
+    "ExponentialWindow.sharp_cliff",
+    "ExponentialWindow.equispaced_cliff",
+    "ExponentialWindow.ratio_bounds",
+    "ExponentialWindow.nodes_spec",
+    "ExponentialWindow.jacobi_spec",
+    "ExponentialWindow.orthonormal_polynomials",
+    "ExponentialWindow.pinv_spec",
+    "ExponentialWindow.fit_spec",
+    "ExponentialWindow.risk_decomposition",
+    "ExponentialWindow.potential_spec",
+    "ExponentialWindow.invInterp_spec",
+    "ExponentialWindow.integrals_converge"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

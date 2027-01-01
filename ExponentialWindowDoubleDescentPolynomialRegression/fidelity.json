@@ -1,0 +1,1177 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "a4a0205eeb3f698633ee2896fa37b5da53a97fff33a4ba918b89e6a2ff6aee8e",
+  "scope": {
+    "axiom_reports": 1326,
+    "compared_theorems": 26,
+    "supporting": 1300,
+    "note": "ExponentialWindowDoubleDescentPolynomialRegression/Verify.lean runs #print axioms on 1,326 declarations: the 26 library theorems that prove the statements compared in Challenge.lean and 1,300 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The axiom reports are taken from the receipt; Lean was not run for this reconciliation."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "\"Fit a polynomial with p coefficients to n values with uncorrelated noise of mean 0 and fixed positive variance, taking the smallest-coefficient fit if p > n. The nodes are the exact quantiles of a density on (-1,1), at the levels i/(n-1) or at the levels (i+1/2)/n, 0 <= i < n, by one rule for all n. The ratio r of this density to 1/(pi sqrt(1-x^2)) must be continuous on [-1,1] and positive inside. The squared error is integrated against a normalized Jacobi weight c (1-x)^alpha (1+x)^beta with alpha, beta >= -1/2, and the coefficients refer to the orthonormal polynomials of this weight. We prove that for p = floor(gamma n) with a fixed gamma > 0 the noise error grows exponentially in n exactly when gamma lies strictly between the minimum and maximum of r, the node density divided by 1/(pi sqrt(1-x^2)). For equispaced nodes the window is (0, pi/2), and the noise error tends to infinity if n <= p <= pi n/2 - C n^(1/3) (log n)^(2/3) with a fixed C > (9 pi/128)^(1/3), but stays bounded at p = floor(pi n/2 - C n^(1/3) (log n)^(2/3)) with a fixed smaller C.\" Here the noise has a fixed variance sigma^2 > 0, and the noise error is sigma^2 V(n,p), a fixed positive multiple of the variance V(n,p). Equispaced nodes are, as in `target.md`, the nodes of the density 1/2 at the levels i/(n-1), that is x_i = -1 + 2i/(n-1). [Theorem context: A polynomial with p coefficients is fitted to n noisy values. For p > n the fit is the interpolant with the smallest coefficient norm. The basis is orthonormal for a Jacobi weight with both exponents at least -1/2, and the error is measured in the same weight. 1. At distinct nodes, for data that are the values of a real polynomial f plus noise with mean 0 and covariance σ² I, the mean squared error is B(n,p;f) + σ² V(n,p). So the noise error is σ² V(n,p). The items below are about V(n,p), the noise error for σ² = 1. 2. Let ρ = r η be a design density, that is η(x) = 1/(π √(1-x²)), r is continuous on [-1, 1] and positive on (-1, 1), and ρ has integral 1. Take its exact quantiles as nodes, at the levels i/(n-1) or at the levels (i+1/2)/n, 0 ≤ i < n, by one rule for all n ≥ 2. Then for every fixed γ > 0, (1/n) log V(n, ⌊γ n⌋) → Λ(γ). Here Λ(γ) ≥ 0, and Λ(γ) > 0 exactly if min r < γ < max r. 3. At the equispaced nodes -1 + 2i/(n-1) the same limit is positive exactly for 0 < γ < π/2, among all γ > 0. 4. The cliff at equispaced nodes. Let p_n ≥ n for all large n, p_n/n → π/2 and (π n/2 - p_n)/W_n → T with a real T, where W_n = n^{1/3} (log n)^{2/3}, and let C_* = (9π/128)^{1/3}. If T < C_*, then V(n, p_n) has a limit less than 1. If T > C_*, then V(n, p_n) → ∞. 5. If C > C_* and n ≤ p_n ≤ π n/2 - C W_n for all large n, then V(n, p_n) → ∞. 6. If C < C_*, there is a b < 1 such that V(n, p_n) ≤ b for all large n, whenever p_n ≥ π n/2 - C W_n for all large n. 7. If C < C_*, then along p_n = ⌊π n/2 - C W_n⌋ the variance V(n, p_n) has a limit less than 1, so it stays bounded.]",
+      "lean_theorem": "ExponentialWindow.exponential_window_and_cliff",
+      "lean_statement_sha256": "395f0d77666f04256bf3a71e1187227f49706bf9e4c5aa6f66673c3186fcb7d2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.exponential_window_and_cliff_nonvacuous",
+      "justification": "Item 1 of ExponentialWindow.exponential_window_and_cliff is the mean squared error bias + sigma^2 variance at distinct nodes, so the noise error is sigma^2 V. Item 2 is the window for every design density, both node rules and every normalized Jacobi weight with exponents at least -1/2; item 3 is the window for equispaced nodes; items 5 and 7 are the two halves of the last sentence. Lean states items 2 to 7 for V. For a fixed sigma^2 > 0 the noise error is a constant positive multiple of V, so growth, boundedness and divergence carry over; the source says that this last step is not a separate Lean statement. Lean takes no published theorem as a premise."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "\"Take polynomial regression with nodes at the exact quantiles of a density, at the levels i/(n-1) or (i+1/2)/n, 0 <= i < n, by one rule for all n, where the ratio of node density to arcsine density is continuous on [-1,1] and positive inside. Measure the squared error in a normalized Jacobi weight with both exponents at least -1/2, and take the coefficients, of smallest norm if p > n, in its orthonormal polynomials. Then the variance is exponentially large at p = floor(gamma n), with gamma > 0 fixed, exactly when gamma lies strictly between the minimum and maximum of the ratio of node density to arcsine density\". That is, for p = floor(gamma n) with a fixed real gamma > 0, (1/n) log V(n,p) has a limit, which is positive if gamma_- < gamma < gamma_+ and 0 for every other gamma > 0. [Theorem context: A polynomial with p coefficients is fitted to n noisy values. For p > n the fit is the interpolant with the smallest coefficient norm. The basis is orthonormal for a Jacobi weight with both exponents at least -1/2, and the error is measured in the same weight. 1. At distinct nodes, for data that are the values of a real polynomial f plus noise with mean 0 and covariance σ² I, the mean squared error is B(n,p;f) + σ² V(n,p). So the noise error is σ² V(n,p). The items below are about V(n,p), the noise error for σ² = 1. 2. Let ρ = r η be a design density, that is η(x) = 1/(π √(1-x²)), r is continuous on [-1, 1] and positive on (-1, 1), and ρ has integral 1. Take its exact quantiles as nodes, at the levels i/(n-1) or at the levels (i+1/2)/n, 0 ≤ i < n, by one rule for all n ≥ 2. Then for every fixed γ > 0, (1/n) log V(n, ⌊γ n⌋) → Λ(γ). Here Λ(γ) ≥ 0, and Λ(γ) > 0 exactly if min r < γ < max r. 3. At the equispaced nodes -1 + 2i/(n-1) the same limit is positive exactly for 0 < γ < π/2, among all γ > 0. 4. The cliff at equispaced nodes. Let p_n ≥ n for all large n, p_n/n → π/2 and (π n/2 - p_n)/W_n → T with a real T, where W_n = n^{1/3} (log n)^{2/3}, and let C_* = (9π/128)^{1/3}. If T < C_*, then V(n, p_n) has a limit less than 1. If T > C_*, then V(n, p_n) → ∞. 5. If C > C_* and n ≤ p_n ≤ π n/2 - C W_n for all large n, then V(n, p_n) → ∞. 6. If C < C_*, there is a b < 1 such that V(n, p_n) ≤ b for all large n, whenever p_n ≥ π n/2 - C W_n for all large n. 7. If C < C_*, then along p_n = ⌊π n/2 - C W_n⌋ the variance V(n, p_n) has a limit less than 1, so it stays bounded.]",
+      "lean_theorem": "ExponentialWindow.exponential_window_and_cliff",
+      "lean_statement_sha256": "395f0d77666f04256bf3a71e1187227f49706bf9e4c5aa6f66673c3186fcb7d2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.exponential_window_and_cliff_nonvacuous",
+      "justification": "Item 2 of ExponentialWindow.exponential_window_and_cliff gives, for every design density, both rules, every weight and every fixed gamma > 0, the limit of (1/n) log V, that it is at least 0, and that it is positive exactly for ratioMin r < gamma < ratioMax r. So the limit is 0 for every other gamma > 0."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "\"for equispaced nodes it leaves its bounded limit at p = pi n/2 - (c+o(1)) n^(1/3) (log n)^(2/3) with c = (9 pi/128)^(1/3)\". The setting is that of C2, with the equispaced nodes x_i = -1 + 2i/(n-1), the nodes of the density 1/2 at the levels i/(n-1). The claim gives the place to leading order, between fixed constants below c and fixed constants above c: for each fixed real C, along p_n = floor(pi n/2 - C n^(1/3) (log n)^(2/3)), V(n,p_n) tends to V_+ < 1 if C < c, and to infinity if C > c. Here V_+ = int_{-1}^1 v(gamma_+/r(x)) w(x) dx, with gamma_+ = pi/2 and r(x) = (pi/2) sqrt(1-x^2), is the bounded limit.",
+      "lean_theorem": "ExponentialWindow.equispaced_cliff",
+      "lean_statement_sha256": "029a7664f8ecbd96555b6f394df604427f6e3bfd7cbba73ad63658597c0830e6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.equispaced_cliff proves, for each fixed real C along the integer part of pi n/2 - C W_n, the limit varLimit equiRatio w (pi/2) < 1 if C < equiConst and divergence if C > equiConst. ExponentialWindow.equispaced_rate identifies pi/2 as the maximum of the ratio and the equispaced points as the closed-rule nodes. The constant is (9 pi/128)^(1/3) by definition."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For each real gamma > 0, h_gamma exists and is unique up to null sets. If 0 < gamma < gamma', then h_gamma <= h_{gamma'} almost everywhere. If gamma_- >= gamma > 0 or gamma >= gamma_+, then h_gamma = gamma eta.",
+      "lean_theorem": "ExponentialWindow.extremal_densities",
+      "lean_statement_sha256": "bc817213689fbe99f55164b98a35fa89463ac4921c848dd11ca81d52d84b10fc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.extremal_densities_nonvacuous",
+      "justification": "ExponentialWindow.extremal_densities proves existence, uniqueness almost everywhere, monotonicity in gamma almost everywhere, and h_gamma = gamma eta almost everywhere outside the window. Densities are defined up to null sets in the source as well."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every fixed real gamma > 0 (n so large that gamma n >= 1), (1/n) log V(n, floor(gamma n)) -> Lambda(gamma) as n -> infinity.",
+      "lean_theorem": "ExponentialWindow.variance_rate",
+      "lean_statement_sha256": "57f372ee3f3f9c431facae5b6537f6bbfe2ec1ff4ef86d430a8a71c39ee5f261",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.variance_rate_nonvacuous",
+      "justification": "ExponentialWindow.variance_rate proves the limit for every fixed gamma > 0. The rate has neither the weight nor the node rule as an argument. The theorem adds that V(n,p) > 0 for n >= 2 and p >= 1, so the logarithm is of a positive number for large n."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "Lambda is continuous on (0,infinity) [...] Lambda(gamma) > 0 if and only if gamma_- < gamma < gamma_+, it is strictly increasing on [gamma_-,1] intersected with (0,1], and strictly decreasing on [1,gamma_+]. So the maximum of Lambda is Lambda(1) = 2(max_{[-1,1]} U^rho - min_{[-1,1]} U^rho). In particular Lambda is identically 0 if and only if rho = eta.",
+      "lean_theorem": "ExponentialWindow.rate_shape",
+      "lean_statement_sha256": "efecb32488871d871eb2302b17cf711400992d43ffc35d6d78e226cdba67c68d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.rate_shape_nonvacuous",
+      "justification": "ExponentialWindow.rate_shape states continuity on (0, infinity), the criterion for positivity, both strict monotonicities, the maximum at 1 with its value, and that the rate vanishes identically exactly if r = 1 on [-1,1]. As r is continuous this is rho = eta."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "Let c_0 > gamma_+ be real. Then rho* = (c_0 eta - rho)/(c_0 - 1) is a design density, and for all real gamma with 0 < gamma < c_0, Lambda_rho(gamma) = (c_0 - 1) Lambda_{rho*}( (c_0 - gamma)/(c_0 - 1) ). This exchanges gamma > 1 and gamma < 1.",
+      "lean_theorem": "ExponentialWindow.rate_duality",
+      "lean_statement_sha256": "d2617fe2a5b75b572998d27c9854ac2f9e9e590044d2ce204f83d7826a2e41d2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.rate_duality_nonvacuous",
+      "justification": "ExponentialWindow.rate_duality proves that the dual ratio is a design density, that its density is (c_0 eta - rho)/(c_0 - 1), the formula for the rate for 0 < gamma < c_0, and that gamma > 1 exactly if the dual argument is less than 1."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "\"For every gamma in (1,gamma_+) there is exactly one a = a(gamma) in (0,1) with G(a) = gamma; for every gamma in (gamma_-,1) there is exactly one b = b(gamma) in (0,1) with H(b) = gamma. Moreover Lambda(gamma) = 2 int_gamma^{gamma_+} artanh(a(s)) ds for 1 < gamma < gamma_+; Lambda(gamma) = 2 int_{gamma_-}^gamma arcosh(1/b(s)) ds for gamma_- < gamma < 1.\" This is for `r` even, nonincreasing on `[0,1]` and not constant.",
+      "lean_theorem": "ExponentialWindow.explicit_rate",
+      "lean_statement_sha256": "6b9ecfe3da2acca1a4671a8fb86b5c52c9df944b6fd70ed47bbba04b1b58312b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.explicit_rate_nonvacuous",
+      "justification": "ExponentialWindow.explicit_rate proves unique existence of a and b in (0,1) and both formulas for every pair of functions with the defining property. It also states that both integrands are integrable and that the ends of the window are r(0) and r(1)."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "If in addition (r(0)-r(x))/x^q -> kappa as x decreases to 0, for real q > 0 and kappa > 0, then with m_q = (2/pi) int_0^{pi/2} sin^q s ds, Lambda(gamma) / [ (2q/(q+1)) (kappa m_q)^{-1/q} (gamma_+ - gamma)^{1+1/q} ] -> 1 as gamma increases to gamma_+.",
+      "lean_theorem": "ExponentialWindow.rate_at_upper_end",
+      "lean_statement_sha256": "3e43b3f5c7752f444074bc65cdbd097cf652bdd4e175fa5f49c34bae3e54e3bb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.rate_at_upper_end_nonvacuous",
+      "justification": "ExponentialWindow.rate_at_upper_end proves that the quotient of the source tends to 1 as gamma increases to ratioMax r, under the same hypotheses on r, q and kappa."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For ρ(x) = (2/π) √(1-x²), that is r(x) = 2 (1-x²), the ends of the window are γ₋ = 0 and γ₊ = 2. For 0 < γ < 2 with γ ≠ 1 the rate is Λ(γ) = 2 (√u - (1-u) artanh √u) with u = min(γ, 2-γ), and Λ(1) = 2.",
+      "lean_theorem": "ExponentialWindow.semicircle_rate",
+      "lean_statement_sha256": "265901a4a8831d3122fb4de98581a961b67dab90469393e3909436e1bbdc5dc8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.semicircle_rate proves that r(x) = 2(1 - x^2) is the ratio of this density, the ends 0 and 2, the closed form for 0 < gamma < 2 with gamma not 1, and the value 2 at gamma = 1."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "If rho = 1/2, then G(a) = int_0^{pi/2} (1 - a^2 sin^2 s)^{1/2} ds, H(b) = sqrt(1-b^2) and Lambda(1) = 2 log 2.",
+      "lean_theorem": "ExponentialWindow.equispaced_rate",
+      "lean_statement_sha256": "e964399170db619f416537be8ef696becf91e89b26ffb492288b80552024f609",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.equispaced_rate proves the formulas for G and H for all a and b in [0,1] and the value 2 log 2, and that the ratio, the ends of the window and the nodes are those of the constant density 1/2."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For every fixed real gamma > gamma_+, V(n, floor(gamma n)) -> int_{-1}^1 v(gamma/r(x)) w(x) dx as n -> infinity. The limit is less than 1. As gamma decreases to gamma_+ it converges to int_{-1}^1 v(gamma_+/r(x)) w(x) dx, which is less than 1 if rho != eta and equals 1 if rho = eta.",
+      "lean_theorem": "ExponentialWindow.variance_above_window",
+      "lean_statement_sha256": "d34c756b77f54e517dac16b002e3908f080a749ee2470164e978f22389b1586f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.variance_above_window_nonvacuous",
+      "justification": "ExponentialWindow.variance_above_window proves the limit for every fixed gamma > ratioMax r, that it is less than 1, the limit from the right at ratioMax r, and both cases of its value there. That r differs from 1 somewhere on [-1,1] is rho not equal to eta, by continuity."
+    },
+    {
+      "id": "C13",
+      "informal_statement": "\"For every fixed real gamma >= 1 not in 𝓔 and every fixed real polynomial f, B(n, floor(gamma n); f) -> B_gamma(f) [...] B_gamma(f) is nondecreasing in gamma on [1,infinity) and continuous at every gamma >= 1 not in 𝓔 (from the right at gamma = 1), and B_1(f) = 0. If gamma > gamma_+ and gamma is not in 𝓔, then B_gamma(f) = 0 for every real polynomial f if and only if gamma <= 2 gamma_-.\" This is for `r` locally Hoelder continuous on `(-1,1)`.",
+      "lean_theorem": "ExponentialWindow.bias_limit",
+      "lean_statement_sha256": "7985f41447841edee8b4543030532210a4a2d8978aac78e2803a0d3f318ab754",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.bias_limit_nonvacuous",
+      "justification": "ExponentialWindow.bias_limit proves the limit for gamma >= 1 outside the exceptional set and every real polynomial f, monotonicity on [1, infinity), continuity within [1, infinity) outside the exceptional set, the value 0 at gamma = 1, and the criterion for zero bias above the window. Its hypothesis ExponentialWindow.IsLocallyHolder is the Hoelder condition of the source."
+    },
+    {
+      "id": "C14",
+      "informal_statement": "The set 𝓔 is at most countable. [...] If rho is real analytic on (-1,1), and r is even, nonincreasing on [0,1] and not constant (for example rho = 1/2), then 𝓔 is empty.",
+      "lean_theorem": "ExponentialWindow.exceptional_ratios",
+      "lean_statement_sha256": "a318314534cd8501854574dfc4ec72058bfce5544fd0a7fb5d897ed4ac909565",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.exceptional_ratios proves that the set is countable for every design density, empty in the analytic peaked case, and empty for the constant density 1/2. It does not assume the Hoelder condition."
+    },
+    {
+      "id": "C15",
+      "informal_statement": "The set 𝓔 cannot be left out: if rho = w = eta, gamma = 2 and f = 1, then 2 is in 𝓔 and, for every n >= 2, B(n,2n;1) = 2/3 under the closed rule and B(n,2n;1) = 0 under the open rule.",
+      "lean_theorem": "ExponentialWindow.exceptional_example",
+      "lean_statement_sha256": "9a3fd4f107a4613dbee9969b23f62b31e06c4fe13315cf68892339531775b8c6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.exceptional_example proves that 2 is an exceptional ratio for rho = w = eta, and for every n >= 2 the bias 2/3 under the closed rule and 0 under the open rule. It also gives the value 2/3 of the limit formula."
+    },
+    {
+      "id": "C16",
+      "informal_statement": "\"There is a real constant C, depending only on rho, w and the node rule, such that for all integers n >= 2 and p with n <= p <= gamma_+ n, | log V(n,p) - n Lambda(p/n) | <= C log n.\" This is for `r` even, nonincreasing on `[0,1]` and not constant.",
+      "lean_theorem": "ExponentialWindow.variance_near_upper_end",
+      "lean_statement_sha256": "1a52fbff6a5b9867c9f7cec04d01aa4eaa199bcd85c4cd2f50c39cf279b7ffaf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.variance_near_upper_end_nonvacuous",
+      "justification": "In ExponentialWindow.variance_near_upper_end the constant is chosen after r, the two exponents and the rule, and before the polynomials, n, the nodes and p. This is the dependence named in the source. Both ends n <= p and p <= ratioMax r n are included."
+    },
+    {
+      "id": "C17",
+      "informal_statement": "Let p_n >= n (n = 2, 3, ...) be integers with p_n/n -> gamma_+ and (gamma_+ n - p_n)/W_n -> T, where T is a real number, -infinity or +infinity. As n -> infinity: if T < C_* (T = -infinity included), then V(n,p_n) -> V_+, and V_+ < 1; if C_* <= T < infinity, then (log V(n,p_n))/log n -> (T/C_*)^{1+1/q} - 1; if T = +infinity, then (log V(n,p_n))/log n -> infinity.",
+      "lean_theorem": "ExponentialWindow.sharp_cliff",
+      "lean_statement_sha256": "79502238278d60b9a526dbdf1abf1887648f300fd0deacf10c7cd83d30d4dc33",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.sharp_cliff_nonvacuous",
+      "justification": "ExponentialWindow.sharp_cliff proves all three cases, with T = -infinity and T = +infinity as separate items, and that the limit value is less than 1. It asks for p_n >= n only for all large n, which is a weaker hypothesis than that of the source."
+    },
+    {
+      "id": "C18",
+      "informal_statement": "Since int r eta = 1 = int eta, we have 0 <= gamma_- <= 1 <= gamma_+ < infinity, and both inequalities around 1 are strict unless rho = eta.",
+      "lean_theorem": "ExponentialWindow.ratio_bounds",
+      "lean_statement_sha256": "efe3879ecf91433d36be23c2e1f36d21f135eded47effb26a902490b29f95dec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.ratio_bounds_nonvacuous",
+      "justification": "ExponentialWindow.ratio_bounds proves 0 <= gamma_- <= 1 <= gamma_+, both strict inequalities if r is not 1 everywhere on [-1,1], and that both numbers are values of r."
+    },
+    {
+      "id": "C19",
+      "informal_statement": "\"For every integer n >= 2 the nodes x_0 < ... < x_{n-1} in [-1,1] are given by one of two rules\".",
+      "lean_theorem": "ExponentialWindow.nodes_spec",
+      "lean_statement_sha256": "9090f011ae7bb090de9aa9501f977fd98db5d0ee974935d97089c5ee752ea3fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.nodes_spec_nonvacuous",
+      "justification": "ExponentialWindow.nodes_spec proves for a design density, each rule and n >= 2 that the nodes exist, are unique and are strictly increasing."
+    },
+    {
+      "id": "C20",
+      "informal_statement": "For α, β ≥ -1/2 the weight w is a positive constant times (1-x)^α (1+x)^β, it is integrable on (-1, 1), and its integral is 1. On (-1, 1) it is the Chebyshev weight η for α = β = -1/2 and the Legendre weight 1/2 for α = β = 0.",
+      "lean_theorem": "ExponentialWindow.jacobi_spec",
+      "lean_statement_sha256": "14565b584cb138a287a92aa63137e8cfd2dd7ed8185aefe21a221ddc6bac32f4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.jacobi_spec proves for exponents at least -1/2 that the weight is a positive constant times (1-x)^alpha (1+x)^beta, is integrable and has integral 1, and identifies the Chebyshev and the Legendre weight."
+    },
+    {
+      "id": "C21",
+      "informal_statement": "\"Let phi_0, phi_1, ... be the polynomials with deg phi_k = k and positive leading coefficient that are orthonormal in L^2(w)\".",
+      "lean_theorem": "ExponentialWindow.orthonormal_polynomials",
+      "lean_statement_sha256": "51a654983b80615dda8b60b0bad05de4716fc80c6df2ac2640abd128823bac1a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.orthonormal_polynomials_nonvacuous",
+      "justification": "ExponentialWindow.orthonormal_polynomials proves that there is exactly one orthonormal sequence with positive leading coefficients, and that other signs change neither the variance nor the fit."
+    },
+    {
+      "id": "C22",
+      "informal_statement": "\"A^+ its Moore-Penrose pseudoinverse\".",
+      "lean_theorem": "ExponentialWindow.pinv_spec",
+      "lean_statement_sha256": "8bef929ef9e7c1fec1ca410f4dcfca3283570cde3c6cf8a45cf3b41836fbd79a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.pinv_spec_nonvacuous",
+      "justification": "ExponentialWindow.pinv_spec proves for distinct nodes and all n and p that the matrix satisfies the four Penrose identities and is the only one that does. ExponentialWindow.nodes_spec gives distinct nodes."
+    },
+    {
+      "id": "C23",
+      "informal_statement": "\"least squares if p <= n, the interpolant of smallest coefficient norm if p >= n\".",
+      "lean_theorem": "ExponentialWindow.fit_spec",
+      "lean_statement_sha256": "1b12ab3bec77d65f372e9be35f524ba1e368d27a5557f74bb2bb5faa686d047a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.fit_spec_nonvacuous",
+      "justification": "ExponentialWindow.fit_spec proves for distinct nodes that the fit is the unique least squares polynomial of degree less than p if p <= n, and the unique interpolant of least norm if p >= n, and that the norm is the coefficient norm."
+    },
+    {
+      "id": "C24",
+      "informal_statement": "Then E||f - fhat||_w^2 = B(n,p;f) + sigma^2 V(n,p).",
+      "lean_theorem": "ExponentialWindow.risk_decomposition",
+      "lean_statement_sha256": "e632cc98107b1cd322534f4e7ec9f0237b0505a7cb608a1ebc44a711aa1ee1a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.risk_decomposition_nonvacuous",
+      "justification": "ExponentialWindow.risk_decomposition proves the identity at distinct nodes, that the squared error is integrable, and that the mean of the fit is the fit to the values f(x_i). So the Lean bias is the squared error of the mean fit."
+    },
+    {
+      "id": "C25",
+      "informal_statement": "For an integrable function h on (-1,1) with 0 <= h <= C eta for some real C, put U^h(x) = int_{-1}^1 log|x-t| h(t) dt; this is a continuous function on [-1,1].",
+      "lean_theorem": "ExponentialWindow.potential_spec",
+      "lean_statement_sha256": "ff1a355c32613a743aa99645134b1a932d730d7a220f456f8d75b295ec9b7dfb",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.potential_spec_nonvacuous",
+      "justification": "ExponentialWindow.potential_spec proves continuity on [-1,1] and integrability of the integrand under |h| <= C eta almost everywhere, which contains the case 0 <= h <= C eta of the source."
+    },
+    {
+      "id": "C26",
+      "informal_statement": "The function v is continuous on [1, ∞), it is 1/k at every integer k ≥ 1, and it is linear on [k, k+1].",
+      "lean_theorem": "ExponentialWindow.invInterp_spec",
+      "lean_statement_sha256": "7d955ffd267170a3a51ff350bae03f97bfb4bfbab94e624488a44760e0cb29f4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ExponentialWindow.invInterp_spec proves continuity on [1, infinity), the value 1/k at every integer k >= 1 and linearity on [k, k+1]. These properties determine the function on [1, infinity)."
+    },
+    {
+      "id": "C27",
+      "informal_statement": "The integrals of the two limits converge**, for `gamma >= gamma_+` in the limit of the variance and `gamma >= 1` in that of the bias.",
+      "lean_theorem": "ExponentialWindow.integrals_converge",
+      "lean_statement_sha256": "53f1147fbaa641893d9820dbbfcaeccf06a15c980b620671b2a134b301c43d06",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ExponentialWindow.Sanity.integrals_converge_nonvacuous",
+      "justification": "ExponentialWindow.integrals_converge proves that the integrand of the limit of the variance is integrable for gamma >= ratioMax r and that of the bias for gamma >= 1."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ExponentialWindow.HasPowerPeak",
+      "kind": "division_operator",
+      "justification": "The quotient by x^q is taken in the limit as x decreases to 0, so x > 0 and x^q > 0."
+    },
+    {
+      "declaration": "ExponentialWindow.IsDesign.mk",
+      "kind": "junk_value_api",
+      "justification": "The integral of rho r is required to be 1. The integral of a function that is not integrable is 0, so this case is excluded."
+    },
+    {
+      "declaration": "ExponentialWindow.IsDesign.rec",
+      "kind": "junk_value_api",
+      "justification": "The recursor repeats the field mass, where the integral is required to be 1, so a function that is not integrable is excluded."
+    },
+    {
+      "declaration": "ExponentialWindow.IsExtremal.mk",
+      "kind": "junk_value_api",
+      "justification": "The field integrable requires h to be integrable, so the integral in the field mass is a true integral."
+    },
+    {
+      "declaration": "ExponentialWindow.IsExtremal.rec",
+      "kind": "junk_value_api",
+      "justification": "The recursor repeats the fields, among them integrable, so the integral in the field mass is a true integral."
+    },
+    {
+      "declaration": "ExponentialWindow.IsNodes",
+      "kind": "junk_value_api",
+      "justification": "For a design density rho r is integrable on (-1,1), as r is bounded there and eta is integrable. ExponentialWindow.nodes_spec shows that the nodes exist, are unique and increase."
+    },
+    {
+      "declaration": "ExponentialWindow.IsNoise.mk",
+      "kind": "junk_value_api",
+      "justification": "The field memLp requires square integrability. ExponentialWindow.risk_decomposition and ExponentialWindow.exponential_window_and_cliff assume a probability measure, for which this gives integrability, so the means are true integrals."
+    },
+    {
+      "declaration": "ExponentialWindow.IsNoise.rec",
+      "kind": "junk_value_api",
+      "justification": "The recursor repeats the fields, among them memLp, so for a probability measure the means are true integrals."
+    },
+    {
+      "declaration": "ExponentialWindow.IsOrthonormal",
+      "kind": "junk_value_api",
+      "justification": "For a Jacobi weight with exponents at least -1/2 the weight is integrable by ExponentialWindow.jacobi_spec and polynomials are bounded on [-1,1], so all these integrals are true integrals."
+    },
+    {
+      "declaration": "ExponentialWindow.arcsine",
+      "kind": "division_operator",
+      "justification": "The denominator is 0 only for |x| >= 1. On (-1,1) it is positive, and the end points are a null set."
+    },
+    {
+      "declaration": "ExponentialWindow.arcsine",
+      "kind": "junk_value_api",
+      "justification": "The root is of a negative number only for |x| > 1, outside the interval on which the density is meant."
+    },
+    {
+      "declaration": "ExponentialWindow.biasLimit",
+      "kind": "division_operator",
+      "justification": "The inner denominator 2 rho is positive on (-1,1) for a design density. The outer denominator is an odd integer and never 0."
+    },
+    {
+      "declaration": "ExponentialWindow.biasLimit",
+      "kind": "junk_value_api",
+      "justification": "ExponentialWindow.integrals_converge proves that the integrand is integrable for h = h_gamma with gamma >= 1."
+    },
+    {
+      "declaration": "ExponentialWindow.bias_limit",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.cliffConst",
+      "kind": "division_operator",
+      "justification": "The denominators are 2q, q+1 and pi. ExponentialWindow.sharp_cliff assumes q > 0, and ExponentialWindow.equispaced_cliff has q = 2."
+    },
+    {
+      "declaration": "ExponentialWindow.cliffScale",
+      "kind": "division_operator",
+      "justification": "The denominator is q+1. ExponentialWindow.sharp_cliff assumes q > 0, and ExponentialWindow.equispaced_cliff has q = 2."
+    },
+    {
+      "declaration": "ExponentialWindow.cliffScale",
+      "kind": "junk_value_api",
+      "justification": "Real.log n takes the value 0 at n = 0, one index, which does not matter for a limit as n tends to infinity."
+    },
+    {
+      "declaration": "ExponentialWindow.density",
+      "kind": "junk_value_api",
+      "justification": "The choice by Classical.epsilon is among functions with IsExtremal r gamma. ExponentialWindow.extremal_densities proves for a design density and gamma > 0 that one exists, that the chosen one is one, and that any two agree almost everywhere."
+    },
+    {
+      "declaration": "ExponentialWindow.dualRatio",
+      "kind": "division_operator",
+      "justification": "ExponentialWindow.rate_duality assumes c_0 > ratioMax r, and ratioMax r >= 1 by ExponentialWindow.ratio_bounds, so c_0 - 1 > 0."
+    },
+    {
+      "declaration": "ExponentialWindow.equiConst",
+      "kind": "division_operator",
+      "justification": "The divisions are by the constants 128 and 3."
+    },
+    {
+      "declaration": "ExponentialWindow.equiRatio",
+      "kind": "division_operator",
+      "justification": "The division is by the constant 2."
+    },
+    {
+      "declaration": "ExponentialWindow.equiRatio",
+      "kind": "junk_value_api",
+      "justification": "The root is of a negative number only for |x| > 1, outside the interval of the density."
+    },
+    {
+      "declaration": "ExponentialWindow.equiScale",
+      "kind": "division_operator",
+      "justification": "The divisions in the exponents are by the constant 3."
+    },
+    {
+      "declaration": "ExponentialWindow.equiScale",
+      "kind": "junk_value_api",
+      "justification": "Real.log n takes the value 0 at n = 0, one index, which does not matter for a limit as n tends to infinity."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced",
+      "kind": "division_operator",
+      "justification": "The denominator n - 1 is 0 only for n = 1. ExponentialWindow.equispaced_rate identifies the nodes for n >= 2, and the other statements about them are limits."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is (n : R) - 1 in the real numbers, after the cast of n, so nothing is truncated. For n = 0 it is -1, and there are no points. For n = 1 it is 0, and the quotient is 0 in Lean."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_cliff",
+      "kind": "division_operator",
+      "justification": "The divisions are by constants, by equiConst > 0.6044 and by log n, which is positive for n >= 2. The statement is about limits."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_cliff",
+      "kind": "junk_value_api",
+      "justification": "The variance is positive for n >= 2 and p >= 1 by ExponentialWindow.variance_rate, and the integer part of pi n/2 - C W_n is at least 1 for large n."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_cliff",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions pi/2 * n - C * equiScale n and (C/equiConst)^(3/2) - 1 are between real numbers, with n cast first. The number of coefficients is the natural floor of the first one, which is 0 if the difference is negative. For a fixed C the difference tends to infinity, so this concerns finitely many n and no limit."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_rate",
+      "kind": "division_operator",
+      "justification": "The divisions are by the constant 2."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_rate",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is of 2. The roots are of numbers in [0,1] for a and b in [0,1]. The integrand is continuous on the interval of integration."
+    },
+    {
+      "declaration": "ExponentialWindow.equispaced_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions 1 - a^2 sin^2 s and 1 - b^2 are between real numbers, as a, b and s are real. No natural numbers are subtracted."
+    },
+    {
+      "declaration": "ExponentialWindow.exceptional",
+      "kind": "division_operator",
+      "justification": "The quotient by 2 rho is taken for x in (-1,1), where rho is positive for a design density."
+    },
+    {
+      "declaration": "ExponentialWindow.exceptional_example",
+      "kind": "division_operator",
+      "justification": "The divisions are by the constants 2 and 3."
+    },
+    {
+      "declaration": "ExponentialWindow.explicit_rate",
+      "kind": "division_operator",
+      "justification": "The quotient 1/b(s) is taken for s strictly between ratioMin r and 1, where b(s) lies in (0,1). The end points are a null set."
+    },
+    {
+      "declaration": "ExponentialWindow.explicit_rate",
+      "kind": "junk_value_api",
+      "justification": "The statement itself asserts that both integrands are integrable."
+    },
+    {
+      "declaration": "ExponentialWindow.exponential_window_and_cliff",
+      "kind": "division_operator",
+      "justification": "The quotients by n and by equiScale n are in limits as n tends to infinity, where both are positive. The others are by the constant 2."
+    },
+    {
+      "declaration": "ExponentialWindow.exponential_window_and_cliff",
+      "kind": "junk_value_api",
+      "justification": "The expectation is a true integral by ExponentialWindow.risk_decomposition. The logarithm is of a positive variance for n >= 2 and p >= 1 by ExponentialWindow.variance_rate."
+    },
+    {
+      "declaration": "ExponentialWindow.exponential_window_and_cliff",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions pi/2 * n - p n and pi/2 * n - C * equiScale n are between real numbers, with n and p n cast first, so the first may be negative. In the last item the natural floor of the second is taken, which is 0 if the difference is negative. For a fixed C the difference tends to infinity, so this concerns finitely many n and not the limit."
+    },
+    {
+      "declaration": "ExponentialWindow.fit_spec",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.fit_spec",
+      "kind": "junk_value_api",
+      "justification": "The integrands are squares of polynomials times a Jacobi weight, which is integrable by ExponentialWindow.jacobi_spec, so all integrals are true integrals."
+    },
+    {
+      "declaration": "ExponentialWindow.fit_spec",
+      "kind": "nat_truncating_sub",
+      "justification": "The residuals are differences of the real value of a polynomial at x_i and the real number y_i. No natural numbers are subtracted."
+    },
+    {
+      "declaration": "ExponentialWindow.innerMean",
+      "kind": "division_operator",
+      "justification": "The divisions are by pi and by 2."
+    },
+    {
+      "declaration": "ExponentialWindow.innerMean",
+      "kind": "junk_value_api",
+      "justification": "For a in [0,1] the argument a sin s stays in [0,1], where r is continuous for a design density. So the integrand is continuous."
+    },
+    {
+      "declaration": "ExponentialWindow.integrals_converge",
+      "kind": "division_operator",
+      "justification": "The quotients by r and by 2 rho have positive denominators on (-1,1) for a design density, and the end points are a null set. The outer denominator is an odd integer."
+    },
+    {
+      "declaration": "ExponentialWindow.invInterp",
+      "kind": "division_operator",
+      "justification": "The denominators are the integer part of m and its successor, which are positive for m >= 1. ExponentialWindow.invInterp_spec describes the function there."
+    },
+    {
+      "declaration": "ExponentialWindow.invInterp_spec",
+      "kind": "division_operator",
+      "justification": "The denominators k and k + 1 are positive, since k >= 1."
+    },
+    {
+      "declaration": "ExponentialWindow.invInterp_spec",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 - t is between real numbers, as t is a real number in [0,1]. The natural number k is cast to the reals and nothing is subtracted from it."
+    },
+    {
+      "declaration": "ExponentialWindow.jacobi",
+      "kind": "division_operator",
+      "justification": "The denominator is the integral of the weight without its constant. ExponentialWindow.jacobi_spec proves for exponents at least -1/2 that the normalizing constant is positive."
+    },
+    {
+      "declaration": "ExponentialWindow.jacobi",
+      "kind": "junk_value_api",
+      "justification": "ExponentialWindow.jacobi_spec proves for exponents at least -1/2 that the weight is integrable with integral 1, which excludes the value 0 of a divergent integral."
+    },
+    {
+      "declaration": "ExponentialWindow.jacobi_spec",
+      "kind": "division_operator",
+      "justification": "The divisions are by the constant 2."
+    },
+    {
+      "declaration": "ExponentialWindow.jacobi_spec",
+      "kind": "junk_value_api",
+      "justification": "The integral is stated to be 1, and integrability is stated beside it."
+    },
+    {
+      "declaration": "ExponentialWindow.level",
+      "kind": "division_operator",
+      "justification": "The denominator n - 1 is 0 only for n = 1 and n only for n = 0. The statements with nodes assume n >= 2."
+    },
+    {
+      "declaration": "ExponentialWindow.level",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is (n : R) - 1 in the real numbers, after the cast of n, so nothing is truncated. For n = 0 it is -1 and for n = 1 it is 0. The statements with nodes assume n >= 2."
+    },
+    {
+      "declaration": "ExponentialWindow.orthonormal_polynomials",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.outerMean",
+      "kind": "division_operator",
+      "justification": "The divisions are by pi and by 2."
+    },
+    {
+      "declaration": "ExponentialWindow.outerMean",
+      "kind": "junk_value_api",
+      "justification": "For b in [0,1] the radicand b^2 + (1-b^2) sin^2 s lies in [0,1], so the root is a true root, and the integrand is continuous for a design density."
+    },
+    {
+      "declaration": "ExponentialWindow.pinv",
+      "kind": "division_operator",
+      "justification": "The inverse of a singular matrix is 0 in Lean. ExponentialWindow.pinv_spec proves for distinct nodes, all n and all p that the formula gives the matrix with the four Penrose identities."
+    },
+    {
+      "declaration": "ExponentialWindow.pinv_spec",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.potential",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is of 0 only at t = x, a null set. ExponentialWindow.potential_spec proves for |h| <= C eta that the integrand is integrable for every x in [-1,1]."
+    },
+    {
+      "declaration": "ExponentialWindow.potential_spec",
+      "kind": "junk_value_api",
+      "justification": "The logarithm is of 0 only at t = x, a null set, so neither the integrability nor the potential depends on this value."
+    },
+    {
+      "declaration": "ExponentialWindow.rate",
+      "kind": "junk_value_api",
+      "justification": "For a design density and gamma > 0 the potential is continuous on [-1,1] by ExponentialWindow.extremal_densities and ExponentialWindow.potential_spec. So the supremum and the infimum are a maximum and a minimum."
+    },
+    {
+      "declaration": "ExponentialWindow.rate_at_upper_end",
+      "kind": "division_operator",
+      "justification": "q > 0, kappa > 0 and gamma < ratioMax r make the bracket positive, as the limit is from the left."
+    },
+    {
+      "declaration": "ExponentialWindow.rate_duality",
+      "kind": "division_operator",
+      "justification": "c_0 > ratioMax r >= 1 by the hypothesis and ExponentialWindow.ratio_bounds, so c_0 - 1 > 0."
+    },
+    {
+      "declaration": "ExponentialWindow.rate_shape",
+      "kind": "junk_value_api",
+      "justification": "The potential of rho r is continuous on [-1,1] by ExponentialWindow.potential_spec, as r is bounded there. So the supremum and the infimum are attained."
+    },
+    {
+      "declaration": "ExponentialWindow.ratioMax",
+      "kind": "junk_value_api",
+      "justification": "ExponentialWindow.ratio_bounds proves for a design density that this number is the greatest value of r on [-1,1]."
+    },
+    {
+      "declaration": "ExponentialWindow.ratioMin",
+      "kind": "junk_value_api",
+      "justification": "ExponentialWindow.ratio_bounds proves for a design density that this number is the least value of r on [-1,1]."
+    },
+    {
+      "declaration": "ExponentialWindow.risk_decomposition",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.risk_decomposition",
+      "kind": "junk_value_api",
+      "justification": "The statement itself asserts that the squared error is integrable. The fit at a point is a linear function of square integrable noise on a probability space, so its mean is a true integral."
+    },
+    {
+      "declaration": "ExponentialWindow.semicircle_rate",
+      "kind": "division_operator",
+      "justification": "The divisions are by pi and by constants."
+    },
+    {
+      "declaration": "ExponentialWindow.semicircle_rate",
+      "kind": "junk_value_api",
+      "justification": "The radicands 1 - x^2 for x in (-1,1) and min(gamma, 2 - gamma) for gamma in (0,2) are positive. The case gamma = 1 is stated apart."
+    },
+    {
+      "declaration": "ExponentialWindow.sharp_cliff",
+      "kind": "division_operator",
+      "justification": "q > 0 and kappa > 0 make the constant positive. The quotients by n, by cliffScale q n and by log n are in limits as n tends to infinity, where all three are positive."
+    },
+    {
+      "declaration": "ExponentialWindow.sharp_cliff",
+      "kind": "junk_value_api",
+      "justification": "The variance is positive for n >= 2 and p >= 1 by ExponentialWindow.variance_rate, and p_n >= n for all large n."
+    },
+    {
+      "declaration": "ExponentialWindow.sharp_cliff",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction ratioMax r * n - p n is between real numbers, with n and p n cast first, so it may be negative, as the case of the limit minus infinity needs. The term - 1 after the power of T/C_* is real too."
+    },
+    {
+      "declaration": "ExponentialWindow.sinMoment",
+      "kind": "division_operator",
+      "justification": "The divisions are by pi and by 2."
+    },
+    {
+      "declaration": "ExponentialWindow.sinMoment",
+      "kind": "junk_value_api",
+      "justification": "For q > 0 the integrand sin^q is continuous on [0, pi/2]. ExponentialWindow.rate_at_upper_end and ExponentialWindow.sharp_cliff assume q > 0."
+    },
+    {
+      "declaration": "ExponentialWindow.squaredError",
+      "kind": "junk_value_api",
+      "justification": "The integrand is the square of a polynomial times the weight. It is integrable for the Jacobi weights of the theorems by ExponentialWindow.jacobi_spec."
+    },
+    {
+      "declaration": "ExponentialWindow.squaredError",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is between the real values at t of the polynomial f and of the fit. No natural numbers are subtracted."
+    },
+    {
+      "declaration": "ExponentialWindow.varLimit",
+      "kind": "division_operator",
+      "justification": "The quotient gamma/r(x) has a positive denominator on (-1,1) for a design density. r can vanish only at the end points, a null set."
+    },
+    {
+      "declaration": "ExponentialWindow.varLimit",
+      "kind": "junk_value_api",
+      "justification": "ExponentialWindow.integrals_converge proves that the integrand is integrable for gamma >= ratioMax r."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_above_window",
+      "kind": "division_operator",
+      "justification": "The only division in the statement is the constant -1/2."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_near_upper_end",
+      "kind": "division_operator",
+      "justification": "The quotient p/n is taken for n >= 2."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_near_upper_end",
+      "kind": "junk_value_api",
+      "justification": "The variance is positive for n >= 2 and p >= n by ExponentialWindow.variance_rate, and log n is of a number at least 2."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_near_upper_end",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction is between the real logarithm of the variance and the real product of n and the rate at p/n, with n and p cast to the reals. Its absolute value is taken, so either sign is allowed."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_rate",
+      "kind": "division_operator",
+      "justification": "The quotient by n is in a limit as n tends to infinity."
+    },
+    {
+      "declaration": "ExponentialWindow.variance_rate",
+      "kind": "junk_value_api",
+      "justification": "The first item of the statement is that the variance is positive for n >= 2 and p >= 1, so for large n the logarithm is of a positive number."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ExponentialWindow.equiConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (6b) of the theorem in our write-up, \"The cliff at the upper end\", as C_* for equispaced nodes",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real number (9 pi/128)^(1/3). ExponentialWindow.equispaced_cliff proves that it lies between 0.6044 and 0.6045."
+    },
+    {
+      "decl": "ExponentialWindow.equiScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (6b) of the theorem in our write-up, \"The cliff at the upper end\", as W_n for equispaced nodes",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "n^(1/3) (log n)^(2/3) for a natural number n. ExponentialWindow.equispaced_cliff proves that it is cliffScale 2 n."
+    },
+    {
+      "decl": "ExponentialWindow.equiRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Node density\", in the example of equispaced nodes",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The function (pi/2) sqrt(1 - x^2) on the whole real line. In Lean its value is 0 for |x| >= 1."
+    },
+    {
+      "decl": "ExponentialWindow.equispaced",
+      "discipline": "stat-ml",
+      "canonical_reference": "Arno B. J. Kuijlaars, Extremal polynomials on the n-grid, arXiv:2301.01591, Section 1, for the grid with end points; in our write-up, the Setting, \"Nodes\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The points -1 + 2i/(n-1) for i from 0 to n-1. The definition does not assume n >= 2; for n = 1 its one point is -1."
+    },
+    {
+      "decl": "ExponentialWindow.ratioMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Node density\", as the maximum gamma_+",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum of the values of r on [-1,1]. The definition assumes nothing about r. ExponentialWindow.ratio_bounds proves for a design density that the supremum is attained."
+    },
+    {
+      "decl": "ExponentialWindow.ratioMin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Node density\", as the minimum gamma_-",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum of the values of r on [-1,1]. The definition assumes nothing about r. ExponentialWindow.ratio_bounds proves for a design density that the infimum is attained."
+    },
+    {
+      "decl": "ExponentialWindow.rate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Rate\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "2 * (S - I), where S is the supremum and I the infimum over [-1,1] of the potential of density r gamma. The factor 2 multiplies the whole difference. It has no weight and no node rule as an argument. The definition assumes nothing about r or gamma."
+    },
+    {
+      "decl": "ExponentialWindow.density",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Extremal densities\", as h_gamma",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A function chosen by Classical.epsilon among those with IsExtremal r gamma. If there were none, it would be an unspecified function. ExponentialWindow.extremal_densities proves for a design density and gamma > 0 that one exists and that any two agree almost everywhere."
+    },
+    {
+      "decl": "ExponentialWindow.IsExtremal",
+      "discipline": "stat-ml",
+      "canonical_reference": "E. A. Rakhmanov, Bounds for polynomials with a unit discrete norm, Annals of Mathematics 165 (2007), 55-88, Section 4.2, for the equilibrium problem with an upper constraint; the form for every gamma is defined by this work, in the Setting of our write-up, \"Extremal densities\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "h is integrable, |h| is at most a constant times the arcsine density, and its integral is gamma. For gamma > 1, h >= rho r and the potential has its maximum over [-1,1] at almost every point where h > rho r. For gamma < 1, 0 <= h <= rho r and the potential has its minimum at almost every point where h < rho r. For gamma = 1, h = rho r. All relations hold almost everywhere. The structure assumes nothing about r, and it does not ask for gamma > 0."
+    },
+    {
+      "decl": "ExponentialWindow.potential",
+      "discipline": "stat-ml",
+      "canonical_reference": "Thomas Ransford, Potential Theory in the Complex Plane (Cambridge University Press, 1995), Chapter 3; in the Setting of our write-up, \"Extremal densities\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral of log|x - t| h(t) over t in (-1,1), with this sign and for real x. The definition assumes nothing about h. ExponentialWindow.potential_spec assumes |h| <= C eta and proves that the integrand is integrable for x in [-1,1]."
+    },
+    {
+      "decl": "ExponentialWindow.rho",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Node density\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of r(x) and the arcsine density at x. The definition assumes nothing about r."
+    },
+    {
+      "decl": "ExponentialWindow.arcsine",
+      "discipline": "stat-ml",
+      "canonical_reference": "Edward B. Saff, Vilmos Totik, Logarithmic Potentials with External Fields (Springer, 1997), Chapter I, as the equilibrium distribution of [-1,1]; in our write-up, the Setting, \"Node density\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The function 1/(pi sqrt(1 - x^2)) on the whole real line. In Lean its value is 0 for |x| >= 1."
+    },
+    {
+      "decl": "ExponentialWindow.IsNodes",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Nodes\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each x_i lies in [-1,1], and the integral of rho r from -1 to x_i is the level of i. Order and distinctness are not part of the definition. ExponentialWindow.nodes_spec proves them, with existence and uniqueness, for a design density and n >= 2."
+    },
+    {
+      "decl": "ExponentialWindow.level",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Nodes\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "i/(n-1) if closed is true and (i + 1/2)/n if it is false, for natural numbers n and i. The definition does not assume n >= 2; for n = 1 the first value is 0 in Lean, by division by 0."
+    },
+    {
+      "decl": "ExponentialWindow.IsDesign",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Node density\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Three conditions on r: it is continuous on [-1,1], it is positive on the open interval, and the integral of rho r over (-1,1) is 1. r may vanish at 1 and at -1, and nothing is said about r outside [-1,1]."
+    },
+    {
+      "decl": "ExponentialWindow.variance",
+      "discipline": "stat-ml",
+      "canonical_reference": "Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 7.3, for the variance term of the error; as the squared Frobenius norm, in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of the squares of all entries of pinv of the design matrix, with no factor sigma^2. The definition does not assume that the points are distinct."
+    },
+    {
+      "decl": "ExponentialWindow.design",
+      "discipline": "stat-ml",
+      "canonical_reference": "Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 5.1, for the matrix of a basis expansion; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The n by p matrix with the entry phi_k(x_i) in row i and column k. The definition assumes nothing about the polynomials or the points."
+    },
+    {
+      "decl": "ExponentialWindow.pinv",
+      "discipline": "stat-ml",
+      "canonical_reference": "R. Penrose, A generalized inverse for matrices, Mathematical Proceedings of the Cambridge Philosophical Society 51 (1955), 406-413; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [
+        "The matrix has full rank."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "(A^T A)^(-1) A^T if p <= n and A^T (A A^T)^(-1) if p > n. The definition does not assume full rank. For a matrix without full rank the inverse in the formula is 0 in Lean, and the result need not be the pseudoinverse. ExponentialWindow.pinv_spec proves for design matrices at distinct points that it is the only matrix with the four Penrose identities.",
+      "restriction_excerpts": [
+        "of a real `n × p` matrix of full rank"
+      ]
+    },
+    {
+      "decl": "ExponentialWindow.bias",
+      "discipline": "stat-ml",
+      "canonical_reference": "Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 7.3, for the squared bias; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The squared error for the data f(x_i) without noise. It is already a square. ExponentialWindow.risk_decomposition proves that the fit to these data is the mean fit."
+    },
+    {
+      "decl": "ExponentialWindow.squaredError",
+      "discipline": "stat-ml",
+      "canonical_reference": "Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 7.3, for the squared error of a regression fit; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over (-1,1) of w times the square of f minus the fit to the data f(x_i) + e_i. Here e is any real vector and not a random one. The definition assumes nothing about w."
+    },
+    {
+      "decl": "ExponentialWindow.fit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vidya Muthukumar, Kailas Vodrahalli, Vignesh Subramanian, Anant Sahai, Harmless interpolation of noisy data in regression, arXiv:1903.09139, Section 4, for the interpolant of least norm, and Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 3.2, for least squares; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The polynomial with the coefficients pinv(A) y in the basis phi, where A is the design matrix. The definition does not assume that the points are distinct. ExponentialWindow.fit_spec assumes this and proves the two characterizations."
+    },
+    {
+      "decl": "ExponentialWindow.IsNoise",
+      "discipline": "stat-ml",
+      "canonical_reference": "Hastie, Tibshirani, Friedman, The Elements of Statistical Learning, 2nd edition (Springer, 2009), Section 3.2, for uncorrelated observations of constant variance; in the Setting of our write-up, \"Regression\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each eps_i is square integrable with integral 0, and the covariance of eps_i and eps_j is sigma^2 for i = j and 0 otherwise. Independence is not required. sigma is any real number. The structure does not say that P is a probability measure; ExponentialWindow.risk_decomposition and ExponentialWindow.exponential_window_and_cliff assume it."
+    },
+    {
+      "decl": "ExponentialWindow.jacobi",
+      "discipline": "stat-ml",
+      "canonical_reference": "Paul Nevai, Tamás Erdélyi, Alphonse P. Magnus, Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials, SIAM Journal on Mathematical Analysis 25 (1994), 602-614, Theorem 1, read in the preprint of August 24, 1992, for the weight without its constant; in our write-up, the Setting, \"Error weight\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(1-x)^alpha (1+x)^beta divided by the integral of this function over (-1,1). The definition assumes nothing about the exponents. ExponentialWindow.jacobi_spec assumes that both are at least -1/2 and proves that the weight is integrable with integral 1."
+    },
+    {
+      "decl": "ExponentialWindow.IsOrthonormal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Paul Nevai, Tamás Erdélyi, Alphonse P. Magnus, Generalized Jacobi weights, Christoffel functions, and Jacobi polynomials, SIAM Journal on Mathematical Analysis 25 (1994), 602-614, Theorem 1, read in the preprint of August 24, 1992, for the orthonormal polynomials of a Jacobi weight; in our write-up, the Setting, \"Error weight\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "phi_k has degree k for every k, and the integral of phi_j phi_k w over (-1,1) is 1 for j = k and 0 otherwise. The signs of the leading coefficients are free. The definition assumes nothing about w."
+    },
+    {
+      "decl": "ExponentialWindow.dualRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (2) of the theorem in our write-up, \"Duality of the two sides of the peak\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The function (c_0 - r(x))/(c_0 - 1). The definition does not assume that c_0 differs from 1. ExponentialWindow.rate_duality assumes that c_0 is greater than ratioMax r."
+    },
+    {
+      "decl": "ExponentialWindow.outerMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (3) of the theorem in our write-up, \"Explicit rate\", as H",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "2/pi times the integral of r(sqrt(b^2 + (1 - b^2) sin^2 s)) for s from 0 to pi/2. The definition assumes nothing about b or r."
+    },
+    {
+      "decl": "ExponentialWindow.innerMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (3) of the theorem in our write-up, \"Explicit rate\", as G",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "2/pi times the integral of r(a sin s) for s from 0 to pi/2. The definition assumes nothing about a or r."
+    },
+    {
+      "decl": "ExponentialWindow.IsPeaked",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (3) of the theorem in our write-up, \"Explicit rate\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "r is even on [-1,1], nonincreasing on [0,1], and differs from r(0) at some point of [-1,1]. Continuity of r is not part of the structure."
+    },
+    {
+      "decl": "ExponentialWindow.sinMoment",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (3) of the theorem in our write-up, \"Explicit rate\", as m_q",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "2/pi times the integral of sin^q s for s from 0 to pi/2. The definition assumes nothing about q. ExponentialWindow.rate_at_upper_end and ExponentialWindow.sharp_cliff assume q > 0."
+    },
+    {
+      "decl": "ExponentialWindow.HasPowerPeak",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (3) of the theorem in our write-up, \"Explicit rate\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "(r(0) - r(x))/x^q tends to kappa as x decreases to 0. The definition assumes nothing about q or kappa. ExponentialWindow.rate_at_upper_end and ExponentialWindow.sharp_cliff assume that both are positive."
+    },
+    {
+      "decl": "ExponentialWindow.varLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (4) of the theorem in our write-up, \"Variance above the window\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over (-1,1) of invInterp(gamma/r(x)) w(x). The definition assumes nothing about gamma. ExponentialWindow.integrals_converge assumes gamma >= ratioMax r and proves that the integrand is integrable."
+    },
+    {
+      "decl": "ExponentialWindow.invInterp",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Local variance\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "1/k + (m - k)(1/(k+1) - 1/k), where k is the integer part of the real number m. The definition does not assume m >= 1. ExponentialWindow.invInterp_spec describes the function on [1, infinity)."
+    },
+    {
+      "decl": "ExponentialWindow.biasLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (5) of the theorem in our write-up, \"Bias\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The integral over (-1,1) of f(x)^2 (1 - 1/(1 + 2 k(x))) w(x), where k(x) is the integer part of h(x)/(2 rho r x). The function h is any argument; the limit of the bias is the case h = density r gamma in ExponentialWindow.bias_limit."
+    },
+    {
+      "decl": "ExponentialWindow.exceptional",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in the Setting of our write-up, \"Exceptional ratios\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real gamma > 1 for which h_gamma(x)/(2 rho r x) is an integer on a subset of (-1,1) of positive measure. The family h is an argument, and the set of the theorem is the case h = density r."
+    },
+    {
+      "decl": "ExponentialWindow.IsLocallyHolder",
+      "discipline": "stat-ml",
+      "canonical_reference": "David Gilbarg, Neil S. Trudinger, Elliptic Partial Differential Equations of Second Order (Springer), Section 4.1; in our write-up, part (5) of the theorem, \"Bias\"",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "On every interval [a,b] inside (-1,1) there are real C and s > 0 with |r(x) - r(y)| <= C |x - y|^s. C and s may depend on the interval, and no upper bound for s is asked."
+    },
+    {
+      "decl": "ExponentialWindow.cliffConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (6b) of the theorem in our write-up, \"The cliff at the upper end\", as C_*",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "((q+1)/(2q))^(q/(q+1)) (kappa sinMoment q)^(1/(q+1)). The definition assumes nothing about q or kappa. ExponentialWindow.sharp_cliff assumes that both are positive."
+    },
+    {
+      "decl": "ExponentialWindow.cliffScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work, in part (6b) of the theorem in our write-up, \"The cliff at the upper end\", as W_n",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "n^(1/(q+1)) (log n)^(q/(q+1)) for a real q and a natural number n. The definition does not assume n >= 2. ExponentialWindow.sharp_cliff assumes q > 0."
+    }
+  ],
+  "shipped_source_files": 127
+}

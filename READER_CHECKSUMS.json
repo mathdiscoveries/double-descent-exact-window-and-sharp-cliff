@@ -1,0 +1,861 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "4267168737ded4017ccd19f3c7a5857d8a65590326db68fb87a0a837faeccf96",
+      "source_lines": 10,
+      "reader_sha256": "b97b53910b0ec6d2293ff2b61ebaef6c6453fbd1b887a880ac9c2d1e14263706",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/Contour.lean",
+      "source_sha256": "bc9a0859349cb123c87788a930b16e1b9725f9c7a48e3895d3ca31e91232c26b",
+      "source_lines": 471,
+      "reader_sha256": "bc9a0859349cb123c87788a930b16e1b9725f9c7a48e3895d3ca31e91232c26b",
+      "reader_lines": 471,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a79f58deff40f90363b8925787982ad6333120718720e993080571164ea59738",
+      "dossier_code_sha256": "9e34c2ae19f00b7426bb9825c3719a97178b2e6b1cf6311299e3f878a2d2c72b",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "mod_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/Defs.lean",
+      "source_sha256": "5b2a0360e534b777d2d5a94c7980c4ccaaab3d6739d20069df9b1b11c26674a4",
+      "source_lines": 248,
+      "reader_sha256": "5b2a0360e534b777d2d5a94c7980c4ccaaab3d6739d20069df9b1b11c26674a4",
+      "reader_lines": 248,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a70b3a88580362775c8905918022b27058e4d8251428a3680fad0e352247d59b",
+      "dossier_code_sha256": "27eadbf11eab16926b8af9b59fc7b38bc074305d67a12f629b2ac619137b6a93",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "mod_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/DfacMass.lean",
+      "source_sha256": "53058c742d450e0a65e9e28ce09a8f93f13d12fdd0977e73bcf2167953e7fde6",
+      "source_lines": 227,
+      "reader_sha256": "53058c742d450e0a65e9e28ce09a8f93f13d12fdd0977e73bcf2167953e7fde6",
+      "reader_lines": 227,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b0da07f6d6a14175f5d550b751655bc36a28982b7e0f4419930fa34d62d726a8",
+      "dossier_code_sha256": "30d0265eb0103a5d723b84dbced60016762375b5d92bab9c59e4023df7407af6",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/FreqTail.lean",
+      "source_sha256": "90a0b6a3ed8c8bad0787e53bb579699af18e540e01322b2da9aafccd9e8ba35f",
+      "source_lines": 282,
+      "reader_sha256": "90a0b6a3ed8c8bad0787e53bb579699af18e540e01322b2da9aafccd9e8ba35f",
+      "reader_lines": 282,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "796573c5c0c8d8cdea972c4d7649e97ca688c858b905d6e93025eaa0bd31b0bb",
+      "dossier_code_sha256": "54fbf6f08a430369946d379e4578985a7d2dea546aadad3d74d93e74ac3c3164",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/Labels.lean",
+      "source_sha256": "9cc1f03ca67c858c6bb98dd938f79f1296ecb9e3d7d17ba0dc62dba2a564054d",
+      "source_lines": 409,
+      "reader_sha256": "9cc1f03ca67c858c6bb98dd938f79f1296ecb9e3d7d17ba0dc62dba2a564054d",
+      "reader_lines": 409,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "59dfcad47431e778b7f5787584d565d473986e75ffb654f9545b10d1c28892ba",
+      "dossier_code_sha256": "8b179141b01baf58cbe836cdf26a371f6f3f6cf45eebdcd1a62ebf2e1d206aed",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "mod_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/LowerInterp.lean",
+      "source_sha256": "057adc049c0ad80f8826953560228b12eee4703658adb997017566db76d950a3",
+      "source_lines": 94,
+      "reader_sha256": "057adc049c0ad80f8826953560228b12eee4703658adb997017566db76d950a3",
+      "reader_lines": 94,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3b299a2204a81b3cc876da5262c9b412204ca63a55b805ebddc5f2879c46a6ca",
+      "dossier_code_sha256": "113e860642d48cd541a2ef18f679adcef2638a914050efc90462c8ca91e99a1b",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/NullFunctional.lean",
+      "source_sha256": "fe66b952eb829546f9a861ddd0f74d9d7778f4dbf060cca072c5adecaf40540e",
+      "source_lines": 302,
+      "reader_sha256": "fe66b952eb829546f9a861ddd0f74d9d7778f4dbf060cca072c5adecaf40540e",
+      "reader_lines": 302,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "530106c36d587263468af18bc915c287fa25f442fc980dee774a76f55dbec366",
+      "dossier_code_sha256": "67c146e71adc1e8aec674f56589a15d97adfe7c1c561919218b5e549a7113973",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/OneSide.lean",
+      "source_sha256": "57fa9278e666711b0c65c7954e6df6a2bc27aa83b31715f09a36ea27d295cf29",
+      "source_lines": 112,
+      "reader_sha256": "57fa9278e666711b0c65c7954e6df6a2bc27aa83b31715f09a36ea27d295cf29",
+      "reader_lines": 112,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "656a5cf5d87786047fb0f0091c2bef358fb706fb6cb26e286e6ca47d00776191",
+      "dossier_code_sha256": "076b6d67806fa5d0c9c512256713b56001e4924dc7fd1550bc6b0328df9b4706",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/PeakMeasure.lean",
+      "source_sha256": "3d149b709b8e3ac7454f1a33c83669bc2f7ca689c1cb8ca313d47c3a20d4bd8d",
+      "source_lines": 456,
+      "reader_sha256": "3d149b709b8e3ac7454f1a33c83669bc2f7ca689c1cb8ca313d47c3a20d4bd8d",
+      "reader_lines": 456,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "24626b34ac0ba220801590117f4590203e3157c9528253d842f939bc3cb3a103",
+      "dossier_code_sha256": "651f43cb68a6dda16d33404e6c0cce2c9371b07acafc221c3a8cd535807ae6bf",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "mod_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/RateModulus.lean",
+      "source_sha256": "44dd181477e20cee8c6fc52d804a7b05ef34e0c6bb8c4a975825556251c5e4e4",
+      "source_lines": 134,
+      "reader_sha256": "44dd181477e20cee8c6fc52d804a7b05ef34e0c6bb8c4a975825556251c5e4e4",
+      "reader_lines": 134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b55847b9c7ca8de68f2afe732f7706cd227eb4d2649fa378a7b4ad524117f9f6",
+      "dossier_code_sha256": "bcf82e3fc150d8cfcea194d5d048a5d759b58386f79a51d17fd8dbf93bcd3f01",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/Symbol.lean",
+      "source_sha256": "3e98887ad930db1499ad32d56484aa799abda38e7463223fe075c48995751c09",
+      "source_lines": 409,
+      "reader_sha256": "3e98887ad930db1499ad32d56484aa799abda38e7463223fe075c48995751c09",
+      "reader_lines": 409,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d9ddc678e13da3a78ededd000c41352e4501b9ae3e3bf1aa9269c44f35d53c77",
+      "dossier_code_sha256": "7706b3c30745877ce076cfd59ee18dbc5075187565802b48b60ae747776f074d",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/WindowAndCliff.lean",
+      "source_sha256": "5126679f0766266b8c8c9230b55c28b9d34e97e62e366f9d568eb4212afe69ae",
+      "source_lines": 111,
+      "reader_sha256": "5126679f0766266b8c8c9230b55c28b9d34e97e62e366f9d568eb4212afe69ae",
+      "reader_lines": 111,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d346ed17a2e978c47c8df70681fcf8e396d37c529479677ba7e102e300827531",
+      "dossier_code_sha256": "fea4ca8bb119aa2a6c26804b42f558a573943e83fc898eea181c295641d6bf3f",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/fidelity-packet-record.json",
+      "source_sha256": "9f73aad2cd87e0761a491be1df167f3f34b7fb3533819a46c515e1d18204b460",
+      "source_lines": 659,
+      "reader_sha256": "839bcf36b84ef55aa53280e51078d8835d68987b627372648ecd4e14e6ff17a1",
+      "reader_lines": 654,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/fidelity.json",
+      "source_sha256": "d117bc815206c16f4fd6529277734f33d01a66d25bad157e3311ae53d06b9905",
+      "source_lines": 1199,
+      "reader_sha256": "934c545654f96d26fb32d1e3486dd475517915dc0bd42ca79f8e6cae84f5604f",
+      "reader_lines": 1177,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "ExponentialWindowDoubleDescentPolynomialRegression/receipt.json",
+      "source_sha256": "6cf6664a6b2282af4b0cd0eb87c9ea9cc4bf40d4399ffca4e80f7997c950fa33",
+      "source_lines": 12492,
+      "reader_sha256": "00d3736a7d40514cf12655129ac32f7813526b0b21131e5f7604cf2049a85d42",
+      "reader_lines": 11657,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "823419a2721c98c992c00a7b0eaea2c738d8b77a198a115aeb0195949345b6dd",
+      "source_lines": 223,
+      "reader_sha256": "d4263365a7014bfbf69a7f57d1e7e1ba416ec4ddb4381037b0cec7a775e4fbe2",
+      "reader_lines": 225,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "9b1d9e9ef653e91fe11a4867ea4076087049dc7358e6e2539d944451a0b3e8d5",
+      "source_lines": 561,
+      "reader_sha256": "b839dce2a09bf49912add1c249f0b825089009623a67aba75115c44574e891c5",
+      "reader_lines": 561,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "28a330235a8166e6766ff6ae0e907fcb6f33ca7a14e492a9548267ac57be660e",
+      "source_lines": 26,
+      "reader_sha256": "f768f10c45068d24bd902a2125d7855ede9334d8f7902e8d4405725c704d9b6d",
+      "reader_lines": 26,
+      "summary": "reader prose normalized"
+    }
+  ]
+}
